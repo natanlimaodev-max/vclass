@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import type { ScenarioMeta } from "./scenarios";
 import type { Message } from "./types";
 import type { AvatarController } from "./AvatarController";
+import { speakWithBrowser } from "./browserSpeech";
 import { playWithLipSync } from "./lipSync";
 import { stripFurigana } from "./text";
 
@@ -104,12 +105,23 @@ export function useConversation(
       }
       return { url, base64 };
     } catch (err) {
-      setError(errorMessage(err));
+      // Speech service unavailable (e.g. out of credits): use the browser's own voice.
+      console.warn("Speech service failed, using the browser voice:", errorMessage(err));
+      try {
+        const ctrl = controllerRef.current;
+        await speakWithBrowser(
+          stripFurigana(text),
+          scenario.language,
+          ctrl ? (v) => ctrl.setMouth(v) : undefined
+        );
+      } catch (fallbackErr) {
+        setError(`${errorMessage(err)}. ${errorMessage(fallbackErr)}`);
+      }
       return null;
     } finally {
       setStatus("idle");
     }
-  }, []);
+  }, [scenario.language]);
 
   const replayAudio = useCallback(async (text: string) => {
     await playAudio(text);
