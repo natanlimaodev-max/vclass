@@ -23,6 +23,9 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Comparar a transparência e a espessura dos rastros nos vídeos**
 - [x] **Ajustar o rastro no jogo e conferir os cortes**
 - [x] **Publicar o estudo ilustrado com o antes e o depois**
+- [x] **Comparar a grossura do nosso rastro com a da referência**
+- [ ] **Engrossar o rastro sem perder a transparência**
+- [ ] **Estudar o pacote grátis do vídeo do Zelda**
 
 ## O que ficou da junção
 
@@ -95,3 +98,29 @@ O ensaio mediu o impulso no canal 32 do Cinemachine para separar o impacto da os
 - `docs/rastro-espada/index.html` mostra o antes e o depois do rastro, que já foi refeito no jogo: fino, azul e translúcido. Cópia em `~/Documentos/estudo-rastro-espada`.
 - As duas páginas têm ligação uma para a outra e foram testadas no WebKit, sem abrir janela, em tela de computador e de celular.
 - Os outros ajustes são sugestões e não foram aplicados. O primeiro é reduzir a estrela do golpe 3 de 0,90 m para 0,60 m e abrir o anel depois dela.
+
+### O rastro ficou fino demais: comparação em 01/01/2027
+
+O Natan achou o rastro novo fino demais perto do da Solunar. Comparação a olho dos quadros `corte-2` e `corte-3` com `depois`, mais a leitura do código. Nada foi mudado no jogo.
+
+| Ponto | Referência | Nosso |
+| --- | --- | --- |
+| Largura | faixa larga, da borda de fora até perto dos pés do herói | malha de 29% da lâmina, e 36% no golpe 3 |
+| O que se vê | a faixa inteira tem cor | quase só o fio claro; o resto da faixa some no chão |
+| Cor | violeta forte por fora, azul diluído por dentro | azul acinzentado, parecido com o chão e a grama |
+| Textura | riscos irregulares ao longo da curva | degradê liso |
+| Câmera | vê o arco de cima, aberto | vê o arco quase de lado, o que o achata |
+
+O corte foi exagerado porque a largura e a opacidade caíram juntas. O problema do rastro antigo era ser opaco, não ser largo.
+
+Ponto de partida para o ajuste, ainda não testado:
+
+- `ArcoDaEspada`: `larguraComum` de 0,29 para 0,45 e `larguraFinal` de 0,36 para 0,55.
+- `GolpeDesenhado`, forma 6: faixa com mais peso que o fio, violeta mais forte na borda de fora e riscos suaves. Manter a transparência e a cauda que some.
+- Conferir também pela câmera do jogo, onde o arco aparece mais fino.
+
+### Pacote grátis do vídeo do Zelda
+
+O pacote **não foi baixado nem usado**: só o vídeo foi estudado. A publicação é https://www.patreon.com/jonquildotdev/posts/free-toon-zelda-179915737 e responde com acesso negado sem login. Licença, versão do Unity e compatibilidade com URP continuam sem confirmação.
+
+Segundo a página, ele traz acerto normal, fraco e crítico. Serve para estudar a estrela, o anel e os raios. A referência de grossura do rastro é outra, a da Solunar. Falta o Natan entrar na conta do Patreon e baixar o arquivo.
