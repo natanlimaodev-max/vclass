@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O rastro da espada • A Vila Murada</title>
+<style>
+:root{--fundo:#f4f8fb;--papel:#fff;--tinta:#22313a;--tinta2:#50626d;--linha:#c9d8e1;--ativo:#1f5f8f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.6 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:52px 24px 80px}
+.texto{max-width:720px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;max-width:20ch;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;margin:68px 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px}
+p,ul,ol{margin:0 0 14px}li{margin:6px 0}ul,ol{padding-left:22px}
+a{color:var(--ativo)}
+:focus-visible{outline:3px solid #b1735d;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;margin:20px 0 28px}
+nav a{padding:6px 0}
+img{display:block;width:100%;height:auto;border-radius:8px}
+figure{margin:0}
+figcaption{font-size:14.5px;line-height:1.45;color:var(--tinta2);margin-top:8px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:22px 0}
+.largas{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+h2~h3{margin-top:34px}
+.parte{display:grid;grid-template-columns:250px 1fr;gap:30px;padding:28px 0;border-top:1px solid var(--linha);align-items:start}
+.parte div{max-width:720px}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:12px 0 28px;padding:0;list-style:none}
+.cores li{margin:0;font-size:14.5px;line-height:1.35}
+.cores i{display:block;height:64px;border-radius:8px;margin-bottom:6px;border:1px solid #0002}
+code{font:14px/1.4 ui-monospace,monospace;user-select:all}
+.rolar{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid var(--linha)}
+th{font-size:14px;color:var(--tinta2)}
+@media(max-width:680px){.parte{grid-template-columns:1fr}.parte figure{max-width:300px}}
+
+.kicker{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--ativo);font-weight:750}
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:16px;background:white;border:1px solid var(--linha);border-radius:10px}
+label{display:grid;gap:4px;font-weight:650;font-size:14px}
+select{font:inherit;padding:7px;color:var(--tinta);border:1px solid #94adbd;border-radius:6px;background:var(--fundo);max-width:100%}
+input{accent-color:var(--ativo);width:100%;margin:7px 0}
+.tempo{flex:1;min-width:min(215px,100%)}
+.cena{aspect-ratio:512/416;background-size:700% 800%;background-position:var(--x,0%) var(--y,28.5714286%);border-radius:9px}
+.antes{background-image:url(quadros/antes.webp)}
+.depois{background-image:url(quadros/depois.webp)}
+.fotos figure{position:relative}
+.fotos figcaption{position:absolute;left:12px;top:4px;border-radius:5px;padding:4px 10px;background:#102636e6;color:white;font-weight:600}
+.referencia{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+small,footer{display:block;color:var(--tinta2);font-size:15px}
+footer{margin-top:42px;border-top:1px solid var(--linha);padding-top:16px}
+@media(max-width:680px){main{padding:28px 16px}.referencia{grid-template-columns:1fr 1fr}h2{margin-top:44px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">A Vila Murada &nbsp; / &nbsp; Estudo de combate</p>
+<h1>Um rastro mais leve para a espada</h1>
+<div class="texto">
+<p>Na referência, dá para ver a bota do herói por trás da curva azul. No nosso terceiro golpe, uma faixa creme cobria a mão, a espada e parte do goblin. A mudança foi deixar <strong>um reflexo fino perto da ponta</strong> e reservar o dourado para o instante do acerto.</p>
+</div>
+<nav aria-label="Partes do estudo"><a href="#comparar">Antes e depois</a><a href="#rastro">O corte em cinco quadros</a><a href="#impacto">O impacto</a><a href="#cores">Cores medidas</a><a href="#unity">Ajustes no Unity</a></nav>
+<section id="comparar" aria-label="Comparação dos golpes">
+<div class="controles">
+<label>Golpe e posição da câmera
+<select id="angulo">
+<option value="2">3º golpe · lado</option><option value="5">3º golpe · jogo</option>
+<option value="0">1º golpe · lado</option><option value="3">1º golpe · jogo</option>
+<option value="1">2º golpe · lado</option><option value="4">2º golpe · jogo</option>
+<option value="6">Correndo no vazio · lado</option><option value="7">Correndo no vazio · jogo</option>
+</select></label>
+<label class="tempo"><span>Tempo desde o início do arco &nbsp; <output id="tempo">0,03 s</output></span>
+<input type="range" id="instante" min="0" max="6" value="0" step="1"></label>
+</div>
+<div class="fila largas fotos" id="fotos">
+<figure><div class="cena antes" role="img" aria-label="Arco antigo com centro creme e bordas douradas"></div><figcaption>Antes</figcaption></figure>
+<figure><div class="cena depois" role="img" aria-label="Arco novo com transparência azul e violeta"></div><figcaption>Depois</figcaption></figure>
+</div>
+<div class="texto">
+<p id="dica" aria-live="polite">Olhe para o antebraço do goblin e a cintura do herói. O arco passa na frente dos dois.</p>
+<small>Fotos de duas execuções no Unity a 60 quadros por segundo. O controle troca as duas fotos juntas. Os tempos são os instantes pedidos ao ensaio, arredondados para o primeiro quadro disponível. A posição das partículas pode variar.</small>
+</div>
+</section>
+
+<h2 id="rastro">O que faz a meia-lua parecer leve</h2>
+<div class="texto"><p>No trecho <i>Slash Trails</i> do <a href="https://www.instagram.com/p/DhaETgAPWhC/">vídeo da Solunar Studios</a>, o arco chega a ser largo. A área clara ocupa só uma parte da curva. Por dentro, a cor vai se diluindo até se misturar com o chão.</p></div>
+<div class="fila referencia">
+<figure><img src="quadros/corte-1.webp" alt="Reflexo curto ao lado da espada"><figcaption><b>5,40 s · Ponta</b><br>O fio lilás segue a ponta. A mão ainda está livre.</figcaption></figure>
+<figure><img src="quadros/corte-2.webp" alt="A curva passa sobre a perna e o pé"><figcaption><b>5,50 s · Abertura</b><br>O lado de fora é mais nítido. O azul se espalha para dentro.</figcaption></figure>
+<figure><img src="quadros/corte-3.webp" alt="Bota visível sob uma faixa violeta com centro azulado"><figcaption><b>5,60 s · Passagem</b><br>A bota e a sombra continuam visíveis. À direita já sobra só um fio.</figcaption></figure>
+<figure><img src="quadros/corte-4.webp" alt="A cauda some no lado direito do alvo"><figcaption><b>5,67 s · Cauda</b><br>O violeta perde força. A parte mais antiga já sumiu.</figcaption></figure>
+<figure><img src="quadros/corte-5.webp" alt="Final do movimento sem arco visível"><figcaption><b>5,73 s · Saída</b><br>A pose permanece, mas o chão voltou a ficar limpo.</figcaption></figure>
+</div>
+<div class="texto"><p>Do terceiro ao quinto recorte passam quatro intervalos de quadro a 30 fps, cerca de 0,13 s. Esse trecho mostra como o efeito desaparece. A velocidade de reprodução pode ter sido alterada na edição. Mantivemos o ritmo do combo do jogo.</p></div>
+
+<h2 id="impacto">O que deve continuar brilhando</h2>
+<div class="parte">
+<figure><img src="quadros/corte-6.webp" alt="Linha azul reta sobre o boneco de treino"><figcaption>Solunar Studios · 6,40 s</figcaption></figure>
+<div><h3>O risco no alvo</h3><p>Em <i>Blade Impact</i>, uma linha azul atravessa o peito do boneco. A espada segue o giro enquanto o risco fica no lugar do corte. A meia-lua anterior acompanha a ponta pelo ar. No nosso jogo, as lascas já indicam esse ponto de contato. Não adicionamos outra linha sobre elas.</p>
+<p>O mesmo vídeo separa a onda circular do escudo, a palha lançada para trás e a silhueta branca do alvo. Cada uma responde a um acontecimento diferente. Um corte no vazio precisa só do rastro.</p></div>
+</div>
+<div class="texto"><h3>O crítico em três momentos</h3><p>Na metade de baixo do <a href="https://www.instagram.com/p/DhmMP_ZiJ2s/">segundo vídeo do Instagram</a>, a espada desenha uma curva curta antes de surgir o clarão. A explosão branca e laranja se concentra no inimigo.</p></div>
+<div class="fila">
+<figure><img src="quadros/critico-1.webp" alt="Espada subindo com um arco curto"><figcaption><b>1,60 s</b> · Antes do contato, a curva deixa a grama aparecer.</figcaption></figure>
+<figure><img src="quadros/critico-2.webp" alt="Estrela clara no peito do adversário"><figcaption><b>2,20 s</b> · A estrela e o brilho quente escondem o peito por um instante.</figcaption></figure>
+<figure><img src="quadros/critico-3.webp" alt="Fagulhas afastadas e braços do alvo visíveis"><figcaption><b>2,80 s</b> · O halo recua. Ficam as pontas da estrela e as fagulhas.</figcaption></figure>
+</div>
+<div class="texto"><p>Esses tempos são da comparação em câmera lenta. A demonstração das camadas separa o núcleo branco, a estrela, a coroa, o halo, o reflexo horizontal, o anel, os raios, as faíscas e o pó. No jogo, mantivemos o clarão e as lascas nos acertos comuns. A estrela e o anel continuam no terceiro golpe e nas mortes. Os raios aparecem só na morte.</p></div>
+
+<h2 id="cores">Cores medidas nos quadros</h2>
+<div class="texto"><p>As três primeiras amostras mostram como o mesmo pedaço de terra muda com a passagem do arco. As duas últimas mostram o mesmo ponto no terceiro golpe do jogo, logo abaixo da espada.</p></div>
+<ul class="cores">
+<li><i style="background:#927156"></i>Terra livre<br><code>#927156</code></li>
+<li><i style="background:#c29dd3"></i>Com o arco<br><code>#C29DD3</code></li>
+<li><i style="background:#a880cd"></i>Franja acima<br><code>#A880CD</code></li>
+<li><i style="background:#eae6d2"></i>Jogo · antes<br><code>#EAE6D2</code></li>
+<li><i style="background:#92a29f"></i>Jogo · depois<br><code>#92A29F</code></li>
+</ul>
+<div class="texto"><small>Na referência, amostras nos recortes de 540 × 460 em (143, 420) a 5,73 e 5,60 s e em (143, 410) a 5,60 s. No jogo, amostras nas capturas originais de 512 × 416 em (290, 264), de lado a 0,03 s. A origem fica no canto superior esquerdo. Os pixels já incluem fundo, iluminação e compressão. Não é possível recuperar a opacidade original do Instagram só pelas cores.</small></div>
+
+<h2 id="unity">Como ficou no Unity</h2>
+<div class="rolar"><table>
+<thead><tr><th>Parâmetro</th><th>Antes</th><th>Depois</th><th>O que muda na tela</th></tr></thead>
+<tbody>
+<tr><td>Largura máxima nos golpes 1 e 2</td><td>50% da lâmina</td><td>29%</td><td>Mais espaço entre a mão e o rastro.</td></tr>
+<tr><td>Largura máxima no golpe 3</td><td>62% da lâmina</td><td>36%</td><td>O arco final continua mais largo que os outros.</td></tr>
+<tr><td>Extensão além da ponta no golpe 3</td><td>15%</td><td>6%</td><td>A curva termina mais perto do metal.</td></tr>
+<tr><td>Opacidade por trecho</td><td>95% a 60%</td><td>Até 54%, caindo a zero</td><td>O fio recebe o máximo. A faixa difusa chega a 31% e a cauda desaparece.</td></tr>
+<tr><td>Duração de cada trecho</td><td>0,15 s e 0,22 s</td><td>Igual</td><td>A pausa ainda segura a curva junto da espada.</td></tr>
+</tbody></table></div>
+<div class="texto">
+<p><code>ArcoDaEspada</code> constrói a curva a partir da posição real da lâmina. O desenho agora usa uma forma própria em <code>GolpeDesenhado</code>. O reflexo fica a 76% do caminho entre a borda interna e a externa. As duas bordas somem aos poucos.</p>
+<h3>O que foi conferido</h3>
+<p>Na cena de teste, os golpes 1, 2 e 3 contra o goblin mantiveram pausas de 3, 3 e 5 quadros. Correndo no vazio, nenhum dos três provocou pausa. As duas vistas mostraram a curva sumindo no fim do movimento. De frente para a borda, o traço fica bem fino, sobretudo sobre a grama.</p>
+<p>As medidas de largura são proporções da malha. A perspectiva e a inclinação da câmera mudam a espessura aparente. O ensaio usou a cena de golpes com a câmera lateral e um enquadramento aproximado da câmera do jogo.</p>
+</div>
+<footer>A Vila Murada · 1 de janeiro de 2027 · Estudo visual sem áudio. Recortes dos dois vídeos para comparação e capturas do jogo no Unity.</footer>
+</main>
+<script>
+const angulo = document.querySelector('#angulo')
+const instante = document.querySelector('#instante')
+const fotos = document.querySelector('#fotos')
+const tempos = ['0,03','0,07','0,10','0,15','0,20','0,26','0,32']
+function comparar() {
+  const linha = Number(angulo.value)
+  const coluna = Number(instante.value)
+  fotos.style.setProperty('--x', (100 * coluna / 6) + '%')
+  fotos.style.setProperty('--y', (100 * linha / 7) + '%')
+  const tempo = tempos[coluna] + ' s'
+  document.querySelector('#tempo').value = tempo
+  instante.setAttribute('aria-valuetext', tempo)
+  let dica = 'Observe onde a lâmina termina e onde começa o arco.'
+  if (linha >= 6) dica = 'Sem acerto, compare a curva sobre a grama. Nenhuma lasca sai da lâmina.'
+  else if (coluna >= 4) dica = 'Compare a cauda do rastro à medida que o herói volta à posição de guarda.'
+  else if (coluna > 0) dica = 'Compare a curva fria com as lascas douradas no ponto de contato.'
+  else if (linha === 2) dica = 'Olhe para o antebraço do goblin e a cintura do herói. O arco passa na frente dos dois.'
+  document.querySelector('#dica').textContent = dica
+}
+angulo.addEventListener('change', comparar)
+instante.addEventListener('input', comparar)
+comparar()
+</script>
+</body>
+</html>

@@ -17,6 +17,9 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Estrela e anel no golpe 3 e na morte**
 - [x] **Reação do inimigo, câmera e pedaços do alvo**
 - [x] **Testar só os golpes em cena separada e revisar o vídeo**
+- [x] **Comparar a transparência e a espessura dos rastros nos vídeos**
+- [x] **Ajustar o rastro no jogo e conferir os cortes**
+- [ ] **Publicar o estudo ilustrado com o antes e o depois**
 
 ## O que ficou da junção
 
