@@ -12,7 +12,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Analisar os dois vídeos do Instagram**
 - [x] **Juntar os vídeos com a análise independente**
 - [x] **Clarão no inimigo e pausa no acerto**
-- [ ] **Lascas no ponto do acerto**
+- [x] **Lascas no ponto do acerto**
 - [ ] **Arco da espada em meia-lua**
 - [ ] **Estrela e anel no golpe 3 e na morte**
 - [ ] **Reação do inimigo, câmera e pedaços do alvo**
@@ -35,3 +35,10 @@ O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arq
 - A pausa para só o herói (`AnimacaoDoHeroi.Pausar`) e o alvo (`Congelar`), sem mexer no `Time.timeScale`.
 - Medido no Play: clarão de 0,08 s e 0,12 s; pausa de 0,05 s, 0,08 s no golpe 3 e 0,12 s na morte; herói não escorrega na pausa; rolar interrompe a pausa; o tempo parado no meio da pausa não a estraga.
 - Ensaio: `testa_golpe_efeitos.cs`, em `~/projetos-pessoais/estudo-animacoes/heroi`, no Mac.
+
+### Lascas: feito em 01/01/2027
+
+- `DesenhosDoGolpe` guarda os desenhos do ponto do acerto; `GolpeDesenhado.shader`, em `Assets/Arte/VFX/Resources`, desenha a forma com miolo creme e borda dourada, sem textura e sem brilho de pós-processamento.
+- 7 lascas no golpe comum, 12 no golpe 3 e na morte, 3 para cada alvo além do primeiro; duram cerca de 0,18 s e seguem o caminho da espada, sempre de frente para a câmera.
+- Golpe no vazio não solta nada. Conferido em fotos do jogo.
+- Ensaio de fotos: `folha_efeitos.cs`, na mesma pasta do outro.
