@@ -12,8 +12,8 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Analisar os dois vídeos do Instagram**
 - [x] **Juntar os vídeos com a análise independente**
 - [x] **Conferir cada efeito isolado nos dois vídeos e no jogo**
-- [ ] **Documentar as camadas, o ritmo e os ajustes para a vila**
-- [ ] **Verificar o estudo ilustrado no navegador**
+- [x] **Documentar as camadas, o ritmo e os ajustes para a vila**
+- [x] **Verificar o estudo ilustrado no navegador**
 - [x] **Clarão no inimigo e pausa no acerto**
 - [x] **Lascas no ponto do acerto**
 - [x] **Arco da espada em meia-lua**
@@ -22,7 +22,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Testar só os golpes em cena separada e revisar o vídeo**
 - [x] **Comparar a transparência e a espessura dos rastros nos vídeos**
 - [x] **Ajustar o rastro no jogo e conferir os cortes**
-- [ ] **Publicar o estudo ilustrado com o antes e o depois**
+- [x] **Publicar o estudo ilustrado com o antes e o depois**
 
 ## O que ficou da junção
 
@@ -88,3 +88,10 @@ Os seis casos passaram no Play de `Assets/Testes/Teste_Golpes.unity`, no Mac. O 
 O vídeo está em `~/Vídeos/vila-murada-golpes.mp4` no notebook. São 924 quadros de jogo a 60 fps, sem saltos, seguidos de quatro repetições a um quarto da velocidade, até 28,2 s. A revisão local com a skill watch mostrou o cabo na mão direita durante o preparo e o corte. A ponta ficou pelo menos 27 cm acima do chão. No terceiro golpe, a estrela cobre o goblin por um instante. Na repetição, aos 20,48 s, já se veem o corpo recuando e a madeira se separando.
 
 O ensaio mediu o impulso no canal 32 do Cinemachine para separar o impacto da oscilação normal da câmera. Os dez raios são desenhados pelo shader em uma única partícula. O console ficou limpo durante os testes. Ao sair do Play, o Unity voltou à vila com as alterações anteriores ainda sem salvar e exibiu quatro avisos sobre as malhas de colisão das pedras.
+
+### Análise ilustrada dos dois vídeos em 01/01/2027
+
+- `docs/efeitos-dos-golpes/index.html` mostra os 13 efeitos do combo e as 9 camadas do crítico, quadro a quadro, com um comparador entre a referência e a vila. Cópia em `~/Documentos/efeitos-dos-golpes`, no notebook.
+- `docs/rastro-espada/index.html` mostra o antes e o depois do rastro, que já foi refeito no jogo: fino, azul e translúcido. Cópia em `~/Documentos/estudo-rastro-espada`.
+- As duas páginas têm ligação uma para a outra e foram testadas no WebKit, sem abrir janela, em tela de computador e de celular.
+- Os outros ajustes são sugestões e não foram aplicados. O primeiro é reduzir a estrela do golpe 3 de 0,90 m para 0,60 m e abrir o anel depois dela.
