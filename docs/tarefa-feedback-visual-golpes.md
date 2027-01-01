@@ -13,7 +13,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Juntar os vídeos com a análise independente**
 - [x] **Clarão no inimigo e pausa no acerto**
 - [x] **Lascas no ponto do acerto**
-- [ ] **Arco da espada em meia-lua**
+- [x] **Arco da espada em meia-lua**
 - [ ] **Estrela e anel no golpe 3 e na morte**
 - [ ] **Reação do inimigo, câmera e pedaços do alvo**
 - [ ] **Testar só os golpes, em cena separada**
@@ -42,3 +42,12 @@ O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arq
 - 7 lascas no golpe comum, 12 no golpe 3 e na morte, 3 para cada alvo além do primeiro; duram cerca de 0,18 s e seguem o caminho da espada, sempre de frente para a câmera.
 - Golpe no vazio não solta nada. Conferido em fotos do jogo.
 - Ensaio de fotos: `folha_efeitos.cs`, na mesma pasta do outro.
+
+### Arco em meia-lua: feito em 01/01/2027
+
+- `ArcoDaEspada`, em `Assets/Scripts/Combat`, monta a malha pelo caminho real da lâmina, com o mesmo shader das lascas. Substitui o rastro fino; durações, larguras e inclinação ficam nele.
+- Cada trecho dura 0,15 s, e 0,22 s no golpe 3, que também é mais largo e passa 15% da ponta. Aparece também no golpe no vazio e para junto com a pausa do acerto.
+- Vista de perfil, pela câmera do jogo, a lua virava um risco; por isso ela se inclina para a câmera (`inclinacao`). Com 0,75 o golpe 3 cobria o inimigo; ficou 0,5.
+- Conferido em fotos, de lado e pela câmera do jogo, parado com acerto e correndo no vazio. As medidas da pausa e do clarão continuam iguais.
+- O `VisualDoRastro` ainda está no jogador, na cena, mas não faz mais nada. Não foi tirado porque a cena tem mudanças de outra pessoa ou tarefa ainda não salvas.
+- Ensaio de fotos: `folha_arco.cs`, na mesma pasta dos outros.
