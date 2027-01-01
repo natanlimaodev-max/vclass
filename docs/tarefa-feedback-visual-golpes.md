@@ -16,7 +16,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Arco da espada em meia-lua**
 - [x] **Estrela e anel no golpe 3 e na morte**
 - [x] **Reação do inimigo, câmera e pedaços do alvo**
-- [ ] **Testar só os golpes, em cena separada**
+- [x] **Testar só os golpes em cena separada e revisar o vídeo**
 
 ## O que ficou da junção
 
@@ -24,7 +24,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - Vídeo do Zelda: só no golpe 3 e na morte (estrela, anel e raios), porque em todo acerto ele esconde o inimigo.
 - Análise própria: o piscar do goblin não funciona com o material pintado, e a câmera da vila está sem pós-processamento, então o efeito precisa de forma desenhada.
 
-## Onde parou
+## Execução
 
 O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arquivos mudam direto no jogo, no Mac, sem commit lá, porque já havia muita coisa sem commit na pasta.
 
@@ -66,4 +66,19 @@ O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arq
 - O goblin solta lascas de madeira e o slime solta gotas roxas. São 4 no golpe 3 e 8 na morte por alvo. Os pedaços caem e somem em 0,42 a 0,56 s. Os dois emissores reutilizam o shader dos desenhos.
 - O ensaio `estudo-animacoes/heroi/testa_reacao_golpe.cs` mediu seis casos no Play com acertos diretos e alvos temporários. As fotos confirmaram as duas formas. Duas mortes simultâneas soltaram 8 pedaços de cada tipo com um só impulso. O console ficou sem erros nem avisos e o Play foi desligado.
 
-Falta testar os golpes em cena separada e gravar, assistir e analisar o vídeo.
+### Teste dos golpes e revisão do vídeo em 01/01/2027
+
+Os seis casos passaram no Play de `Assets/Testes/Teste_Golpes.unity`, no Mac. O ensaio iniciou cada corte separadamente e deixou o evento da animação disparar o acerto. O goblin e o slime ficaram sem ataque nem perseguição. A gravação usou uma câmera lateral para mostrar a mão e o recuo.
+
+| Trecho do vídeo | Resultado |
+| --- | --- |
+| 0 a 2,4 s | No ar, a meia-lua acompanhou a lâmina sem pausa, partículas de impacto ou impulso na câmera. |
+| 2,4 a 4,8 s | O acerto comum clareou o goblin, soltou 7 lascas e o empurrou 0,98 m. |
+| 4,8 a 7,2 s | O terceiro golpe soltou 12 lascas, estrela, anel e 4 pedaços de madeira. O recuo chegou a 1,48 m. |
+| 7,2 a 9,6 s | Na morte do slime, o anel com raios abriu sobre o clarão. Saíram 8 gotas roxas e o corpo achatou. |
+| 9,6 a 12 s | Os dois alvos perderam 25 de vida no mesmo quadro. Houve uma estrela, um anel, 15 lascas, 4 pedaços de madeira e 4 gotas. |
+| 12 a 15,4 s | O menu abriu durante o impacto do segundo golpe. Por 60 quadros, o relógio, a ponta da espada e a raiz do alvo ficaram parados. Ao continuar, o golpe terminou e o goblin recuou 0,98 m. |
+
+O vídeo está em `~/Vídeos/vila-murada-golpes.mp4` no notebook. São 924 quadros de jogo a 60 fps, sem saltos, seguidos de quatro repetições a um quarto da velocidade, até 28,2 s. A revisão local com a skill watch mostrou o cabo na mão direita durante o preparo e o corte. A ponta ficou pelo menos 27 cm acima do chão. No terceiro golpe, a estrela cobre o goblin por um instante. Na repetição, aos 20,48 s, já se veem o corpo recuando e a madeira se separando.
+
+O ensaio mediu o impulso no canal 32 do Cinemachine para separar o impacto da oscilação normal da câmera. Os dez raios são desenhados pelo shader em uma única partícula. O console ficou limpo durante os testes. Ao sair do Play, o Unity voltou à vila com as alterações anteriores ainda sem salvar e exibiu quatro avisos sobre as malhas de colisão das pedras.
