@@ -15,7 +15,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Lascas no ponto do acerto**
 - [x] **Arco da espada em meia-lua**
 - [x] **Estrela e anel no golpe 3 e na morte**
-- [ ] **Reação do inimigo, câmera e pedaços do alvo**
+- [x] **Reação do inimigo, câmera e pedaços do alvo**
 - [ ] **Testar só os golpes, em cena separada**
 
 ## O que ficou da junção
@@ -58,3 +58,12 @@ O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arq
 - `EfeitosDoGolpe` define os tamanhos e as durações. `DesenhosDoGolpe` anima cada forma com um emissor reutilizável. O shader `GolpeDesenhado` desenha as oito pontas, o anel e os raios em creme e dourado.
 - Com a simulação automática do Unity, a primeira emissão após 6 s sem uso desapareceu no quadro seguinte. O ensaio comparativo confirmou que `AlwaysSimulate` mantém os raios visíveis. O ajuste vale para os quatro emissores.
 - No Play, o ensaio `folha_efeitos.cs` registrou as fotos de lado e pela câmera do jogo. O golpe 3 sem morte teve estrela e anel. As mortes nos golpes 1 e 3 tiveram também os raios. Os golpes comuns, inclusive contra dois alvos, mostraram só lascas no ponto do acerto. No vazio apareceu só o arco. O console ficou sem erros.
+
+### Reação do inimigo, câmera e pedaços do alvo concluídos em 01/01/2027
+
+- Durante a pausa, `PausaDoAlvo` faz só o corpo do inimigo vivo tremer. O goblin e o slime voltaram à posição local inicial sem deslocar a raiz na pausa. Com o alvo parado, o recuo medido foi de 0,98 m no golpe comum e 1,48 m no golpe 3. As mortes mantêm a queda do goblin e o achatamento do slime.
+- `EfeitosDoGolpe` envia um único impulso ao Cinemachine por golpe. O balanço dura 0,15 s no golpe 3 e 0,2 s na morte. O golpe comum não gera impulso. O ajuste `balancoDaCamera` em zero também eliminou o impulso na morte. O ouvinte entra na câmera virtual durante o jogo, sem editar a cena.
+- O goblin solta lascas de madeira e o slime solta gotas roxas. São 4 no golpe 3 e 8 na morte por alvo. Os pedaços caem e somem em 0,42 a 0,56 s. Os dois emissores reutilizam o shader dos desenhos.
+- O ensaio `estudo-animacoes/heroi/testa_reacao_golpe.cs` mediu seis casos no Play com acertos diretos e alvos temporários. As fotos confirmaram as duas formas. Duas mortes simultâneas soltaram 8 pedaços de cada tipo com um só impulso. O console ficou sem erros nem avisos e o Play foi desligado.
+
+Falta testar os golpes em cena separada e gravar, assistir e analisar o vídeo.
