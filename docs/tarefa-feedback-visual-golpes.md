@@ -14,7 +14,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Clarão no inimigo e pausa no acerto**
 - [x] **Lascas no ponto do acerto**
 - [x] **Arco da espada em meia-lua**
-- [ ] **Estrela e anel no golpe 3 e na morte**
+- [x] **Estrela e anel no golpe 3 e na morte**
 - [ ] **Reação do inimigo, câmera e pedaços do alvo**
 - [ ] **Testar só os golpes, em cena separada**
 
@@ -51,3 +51,10 @@ O Natan pediu para criar o nosso próprio efeito, com os vídeos de base. Os arq
 - Conferido em fotos, de lado e pela câmera do jogo, parado com acerto e correndo no vazio. As medidas da pausa e do clarão continuam iguais.
 - O `VisualDoRastro` ainda está no jogador, na cena, mas não faz mais nada. Não foi tirado porque a cena tem mudanças de outra pessoa ou tarefa ainda não salvas.
 - Ensaio de fotos: `folha_arco.cs`, na mesma pasta dos outros.
+
+### Estrela e anel concluídos em 01/01/2027
+
+- No golpe 3, o primeiro alvo recebe uma estrela de 0,9 m e um anel por 0,2 s. Cada morte, em qualquer golpe, ganha uma estrela de 1,5 m, um anel e dez raios por 0,3 s. O efeito da morte substitui o do golpe 3.
+- `EfeitosDoGolpe` define os tamanhos e as durações. `DesenhosDoGolpe` anima cada forma com um emissor reutilizável. O shader `GolpeDesenhado` desenha as oito pontas, o anel e os raios em creme e dourado.
+- Com a simulação automática do Unity, a primeira emissão após 6 s sem uso desapareceu no quadro seguinte. O ensaio comparativo confirmou que `AlwaysSimulate` mantém os raios visíveis. O ajuste vale para os quatro emissores.
+- No Play, o ensaio `folha_efeitos.cs` registrou as fotos de lado e pela câmera do jogo. O golpe 3 sem morte teve estrela e anel. As mortes nos golpes 1 e 3 tiveram também os raios. Os golpes comuns, inclusive contra dois alvos, mostraram só lascas no ponto do acerto. No vazio apareceu só o arco. O console ficou sem erros.
