@@ -11,6 +11,9 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Estudar o que existe e propor os efeitos**
 - [x] **Analisar os dois vídeos do Instagram**
 - [x] **Juntar os vídeos com a análise independente**
+- [x] **Conferir cada efeito isolado nos dois vídeos e no jogo**
+- [ ] **Documentar as camadas, o ritmo e os ajustes para a vila**
+- [ ] **Verificar o estudo ilustrado no navegador**
 - [x] **Clarão no inimigo e pausa no acerto**
 - [x] **Lascas no ponto do acerto**
 - [x] **Arco da espada em meia-lua**
