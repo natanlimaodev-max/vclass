@@ -6,10 +6,12 @@ O jogo fica no Mac, em `~/projetos-pessoais/A Vila Murada`. Este documento está
 
 - [x] **Estudar o vídeo de referência**
 - [x] **Comparar com o que o jogo já tem**
-- [ ] **Escolher entre o pacote grátis e efeito próprio**
-- [ ] **Faísca, clarão e pausa no acerto**
-- [ ] **Terceiro golpe mais forte**
-- [ ] **Testar só o golpe e gravar vídeo**
+- [x] **Escolher entre o pacote grátis e efeito próprio**
+- [x] **Faísca, clarão e pausa no acerto**
+- [x] **Terceiro golpe mais forte**
+- [x] **Testar só o golpe e gravar vídeo**
+
+Concluída em `tarefa-feedback-visual-golpes.md`, com efeito próprio. O que segue é a análise de antes da execução.
 
 ## Referência
 

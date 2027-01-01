@@ -24,7 +24,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Ajustar o rastro no jogo e conferir os cortes**
 - [x] **Publicar o estudo ilustrado com o antes e o depois**
 - [x] **Comparar a grossura do nosso rastro com a da referência**
-- [ ] **Engrossar o rastro sem perder a transparência**
+- [x] **Engrossar o rastro sem perder a transparência**
 - [x] **Estudar o pacote grátis do vídeo do Zelda**
 
 ## O que ficou da junção
@@ -118,6 +118,15 @@ Ponto de partida para o ajuste, ainda não testado:
 - `ArcoDaEspada`: `larguraComum` de 0,29 para 0,45 e `larguraFinal` de 0,36 para 0,55.
 - `GolpeDesenhado`, forma 6: faixa com mais peso que o fio, violeta mais forte na borda de fora e riscos suaves. Manter a transparência e a cauda que some.
 - Conferir também pela câmera do jogo, onde o arco aparece mais fino.
+
+### Rastro largo e transparente: feito em 02/01/2027
+
+- `ArcoDaEspada`: largura de 0,29 para 0,56 da lâmina, e de 0,36 para 0,66 no golpe 3; opacidade de 0,54 para 0,62; inclinação de 0,5 para 0,85, porque a câmera do jogo via os golpes 2 e 3 de perfil.
+- `GolpeDesenhado`, forma 6: azul diluído por dentro, violeta forte por fora, riscos ao longo da curva e fio claro mais discreto.
+- A primeira tentativa, com 0,45 e 0,55, ainda ficava fina na câmera do jogo.
+- Testado no Play, com o combo no vazio, acertos, mortes do goblin e do slime na cena de teste (733 quadros) e o combo no goblin na vila de verdade (409 quadros). Nenhum salto nem erro no console, e a cena da vila não foi alterada.
+- Vídeo de antes e agora: `~/Vídeos/vila-murada-rastro-largo.html`, no notebook. Ensaio, montagem e os arquivos de antes: `estudo-animacoes/heroi/rastro-largo`, no Mac.
+- Falta só o Natan ver e dizer se gostou.
 
 ### Pacote grátis do vídeo do Zelda: estudado em 01/01/2027
 
