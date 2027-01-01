@@ -25,7 +25,7 @@ Este documento é o que vale. A segunda análise, em `docs/tarefa-feedback-visua
 - [x] **Publicar o estudo ilustrado com o antes e o depois**
 - [x] **Comparar a grossura do nosso rastro com a da referência**
 - [ ] **Engrossar o rastro sem perder a transparência**
-- [ ] **Estudar o pacote grátis do vídeo do Zelda**
+- [x] **Estudar o pacote grátis do vídeo do Zelda**
 
 ## O que ficou da junção
 
@@ -119,8 +119,30 @@ Ponto de partida para o ajuste, ainda não testado:
 - `GolpeDesenhado`, forma 6: faixa com mais peso que o fio, violeta mais forte na borda de fora e riscos suaves. Manter a transparência e a cauda que some.
 - Conferir também pela câmera do jogo, onde o arco aparece mais fino.
 
-### Pacote grátis do vídeo do Zelda
+### Pacote grátis do vídeo do Zelda: estudado em 01/01/2027
 
-O pacote **não foi baixado nem usado**: só o vídeo foi estudado. A publicação é https://www.patreon.com/jonquildotdev/posts/free-toon-zelda-179915737 e responde com acesso negado sem login. Licença, versão do Unity e compatibilidade com URP continuam sem confirmação.
+O Natan baixou os dois arquivos, que estão em Downloads, no Mac: `Jonquil-Toon-Hits-URP-v1.0-RC4.unitypackage` e `Jonquil-Toon-Hits-Godot-v1.0-RC3.zip`. Foram lidos por dentro, sem importar no jogo nem rodar.
 
-Segundo a página, ele traz acerto normal, fraco e crítico. Serve para estudar a estrela, o anel e os raios. A referência de grossura do rastro é outra, a da Solunar. Falta o Natan entrar na conta do Patreon e baixar o arquivo.
+**Licença:** nenhum dos dois traz arquivo ou texto de licença, e o Natan não achou nada na página. Serve para estudar; antes de publicar o jogo com esses arquivos, convém perguntar ao autor.
+
+**O que vem no de Unity:** quatro efeitos prontos (normal, fraco, crítico e ponto fraco), oito materiais, um shader, uma imagem com todas as formas e uma cena de demonstração. Não tem scripts.
+
+| Exigência do pacote | A Vila Murada |
+| --- | --- |
+| Unity 6.3 ou mais novo | 6000.4.5f1, serve |
+| URP e cor linear | URP 17.4.0 e linear, serve |
+| Textura de profundidade e HDR | ligadas no `PC_RPAsset`; no `Mobile_RPAsset` falta a profundidade |
+| Pós-processamento com Bloom | desligado na câmera da `VilaMurada_v2` e da `Teste_Golpes`; sem ele o efeito perde o brilho |
+
+**Como o efeito é feito** (tempos e tamanhos lidos na versão Godot, que o autor diz ter a mesma aparência):
+
+- Normal: 25 pontas soltas, em três grupos, formam a estrela. Ela dura 0,13 s, com clarão de 0,17 s, 64 grãos, 12 faíscas rápidas e 24 que caem em até 0,97 s.
+- Fraco: o mesmo desenho, com um quarto do tamanho e menos peças.
+- Crítico: soma tela branca de 0,13 s, dois anéis de 0,20 s que abrem rápido e freiam, e 12 raios de 0,15 a 0,23 s.
+- Ponto fraco: igual ao crítico, mais curto.
+
+**O que aproveitar no nosso:** pontas irregulares e sorteadas em vez de estrela simétrica, anel com falhas de pincelada e faíscas que caem depois que a estrela some.
+
+**Cuidados:** os tamanhos são grandes para a vila (só a coroa da estrela normal tem 4,3 m), cada efeito acende uma luz e o crítico clareia boa parte da tela.
+
+**Próximo passo sugerido, ainda não feito:** importar o pacote numa cena separada, em `Assets/Testes/`, e comparar com a nossa estrela, com e sem Bloom.
