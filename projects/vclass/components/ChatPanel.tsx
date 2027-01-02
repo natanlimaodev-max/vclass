@@ -38,6 +38,22 @@ export default function ChatPanel({ history, language, onReplay }: Props) {
               >
                 {msg.role === "assistant" ? renderFurigana(msg.content) : msg.content}
               </div>
+              {msg.role === "user" && msg.grammarCheck?.ok === false && (
+                <div className="flex flex-wrap justify-end gap-2 px-1 text-xs text-amber-400">
+                  <span role="status">{msg.grammarCheck.blocking ? "Grammar issue" : "Grammar tip"}</span>
+                  {msg.grammarCheck.explanation && (
+                    <button
+                      className="underline hover:text-amber-200"
+                      onClick={() => setExplaining({
+                        sentence: msg.content,
+                        content: msg.grammarCheck?.explanation ?? undefined,
+                      })}
+                    >
+                      see correction
+                    </button>
+                  )}
+                </div>
+              )}
               {msg.role === "assistant" && (
                 <div className="flex gap-3 px-1">
                   <button

@@ -4,7 +4,7 @@ export interface ApiLog {
   grammar?: {
     language: string;
     level?: string;
-    result: "accepted" | "rejected" | "no_prompt" | "invalid_response";
+    result: "accepted" | "warning" | "rejected" | "no_prompt" | "invalid_response";
   };
   error?: "validation" | "rate_limit" | "configuration" | "upstream" | "internal";
   upstreamStatus?: number;

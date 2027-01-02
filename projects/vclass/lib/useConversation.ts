@@ -13,6 +13,7 @@ export type ConversationStatus =
 
 export interface GrammarCheck {
   ok: boolean;
+  blocking?: boolean;
   explanation: string | null;
 }
 
@@ -27,7 +28,6 @@ export interface ChatMessage extends Message {
   audioBase64?: string;
   explainContent?: string;
   grammarCheck?: GrammarCheck;
-  flagged?: boolean;   // sent despite grammar warning
 }
 
 async function blobToBase64(blob: Blob): Promise<string> {
@@ -141,7 +141,8 @@ export function useConversation(
         level: scenario.level,
         scenario: scenario.scenario,
       });
-      setHistory([...messages, { role: "assistant", content }]);
+      const reply: ChatMessage = { role: "assistant", content };
+      setHistory([...messages, reply]);
 
       const explainPromise = postJSON<{ explanation: string }>("/api/explain", {
         sentence: stripFurigana(content),
@@ -154,8 +155,8 @@ export function useConversation(
       const explainContent = await explainPromise;
 
       setHistory((prev) =>
-        prev.map((m, i) =>
-          i === prev.length - 1
+        prev.map((m) =>
+          m === reply
             ? {
                 ...m,
                 audioUrl: audioResult?.url ?? m.audioUrl,
@@ -175,11 +176,10 @@ export function useConversation(
   const submitToLLM = useCallback(async (
     userText: string,
     grammarCheck: GrammarCheck,
-    flagged: boolean,
     audioBase64?: string,
   ) => {
     setPendingTranscript("");
-    const userMsg: ChatMessage = { role: "user", content: userText, audioBase64, grammarCheck, flagged };
+    const userMsg: ChatMessage = { role: "user", content: userText, audioBase64, grammarCheck };
     const messages = [...historyRef.current, userMsg];
     setHistory(messages);
     await assistantTurn(messages);
@@ -207,20 +207,20 @@ export function useConversation(
       grammarCheck = { ok: true, explanation: null };
     }
 
-    if (grammarCheck.ok) {
-      await submitToLLM(userText, grammarCheck, false, audioBase64);
+    if (grammarCheck.ok || !grammarCheck.blocking) {
+      await submitToLLM(userText, grammarCheck, audioBase64);
     } else {
       setGrammarFlagged({ text: userText, check: grammarCheck, audioBase64 });
       setStatus("idle");
     }
   }, [scenario, submitToLLM]);
 
-  // Resend a flagged message — skips grammar, marks as flagged
+  // Envia a frase original sem repetir a análise.
   const sendFlagged = useCallback(async () => {
     if (!grammarFlagged) return;
     const { text, check, audioBase64 } = grammarFlagged;
     setGrammarFlagged(null);
-    await submitToLLM(text, check, true, audioBase64);
+    await submitToLLM(text, check, audioBase64);
   }, [grammarFlagged, submitToLLM]);
 
   // First bot turn — the assistant opens the conversation
