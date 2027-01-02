@@ -39,8 +39,10 @@ Scenario picked
 
 User types or speaks
   ├─ (speaking) POST /api/stt            → transcript fills the input
-  ├─ POST /api/grammar                   → {ok, explanation}
-  │     ok=false → input is flagged, user must correct it
+  ├─ POST /api/grammar                   → {ok, blocking?, explanation}
+  │     ok=true → send normally, including accent-only differences
+  │     ok=false → send with a tip in the chat, kept for Anki
+  │     ok=false and blocking=true → edit, speak again or send anyway
   └─ POST /api/chat {history}            → next assistant turn (+ tts, explain)
 
 "End" → lib/anki.ts (in the browser)     → .apkg download

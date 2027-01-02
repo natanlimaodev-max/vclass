@@ -4,7 +4,7 @@ import { chatCompletion } from "@/lib/server/openrouter";
 import { assertLanguage, knownLevel, renderPrompt } from "@/lib/server/shared";
 
 /** Pull the first {...} block out of a reply, tolerating ```json fences or extra prose. */
-function extractJson(raw: string): { ok?: unknown; explanation?: unknown } | null {
+function extractJson(raw: string): Record<string, unknown> | null {
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start === -1 || end <= start) return null;
@@ -13,6 +13,14 @@ function extractJson(raw: string): { ok?: unknown; explanation?: unknown } | nul
   } catch {
     return null;
   }
+}
+
+// Compare só a grafia. Remover todas as marcas Unicode também apagaria o dakuten de が.
+function comparableText(text: string) {
+  return text.normalize("NFD").toLowerCase()
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .replace(/\p{P}/gu, "")
+    .replace(/\s+/g, " ").trim();
 }
 
 // Upstream calls time out at 60s; let the function live that long on serverless hosts.
@@ -34,16 +42,25 @@ export const POST = apiRoute(async (req, log) => {
   // Low temperature: the same sentence should get the same verdict every time.
   const raw = await chatCompletion([{ role: "user", content: prompt }], { temperature: 0 });
   const parsed = extractJson(raw);
-  if (!parsed) {
+  const correction = typeof parsed?.correction === "string" ? parsed.correction.trim() : "";
+  const explanation = typeof parsed?.explanation === "string" ? parsed.explanation.trim() : "";
+  if (typeof parsed?.ok !== "boolean" || (!parsed.ok && (!correction || !explanation))) {
     // Fail open so the conversation is never blocked, but tell the client the check didn't run.
     log.grammar = { language, level, result: "invalid_response" };
-    console.warn("Grammar check returned non-JSON");
+    console.warn("Grammar check returned an invalid verdict");
     return NextResponse.json({ ok: true, explanation: null, checked: false });
   }
-  log.grammar = { language, level, result: parsed.ok ? "accepted" : "rejected" };
+  if (parsed.ok || comparableText(sentence) === comparableText(correction)) {
+    log.grammar = { language, level, result: "accepted" };
+    return NextResponse.json({ ok: true, explanation: null, checked: true });
+  }
+
+  const blocking = parsed.blocking === true;
+  log.grammar = { language, level, result: blocking ? "rejected" : "warning" };
   return NextResponse.json({
-    ok: Boolean(parsed.ok),
-    explanation: typeof parsed.explanation === "string" ? parsed.explanation : null,
+    ok: false,
+    blocking,
+    explanation,
     checked: true,
   });
 });

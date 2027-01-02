@@ -23,30 +23,15 @@ export default function InputBar({
   status, pendingTranscript, grammarFlagged, error, onRetry, onDismissError,
   onSendText, onResend, onClearFlag, onStartRecording, onStopRecording, onTranscriptChange,
 }: Props) {
-  const [text, setText] = useState("");
   const [showExplain, setShowExplain] = useState(false);
   const busy = status === "loading" || status === "playing" || status === "transcribing" || status === "checking";
   const flagged = grammarFlagged !== null;
 
-  // Sync the input with new transcripts / flagged messages when those props change
-  // (render-time adjustment instead of setState inside an effect).
-  const [prevTranscript, setPrevTranscript] = useState(pendingTranscript);
-  if (pendingTranscript !== prevTranscript) {
-    setPrevTranscript(pendingTranscript);
-    if (pendingTranscript) setText(pendingTranscript);
-  }
-
-  const [prevFlagged, setPrevFlagged] = useState(grammarFlagged);
-  if (grammarFlagged !== prevFlagged) {
-    setPrevFlagged(grammarFlagged);
-    if (grammarFlagged) setText(grammarFlagged.text);
-    else setShowExplain(false);
-  }
+  const text = grammarFlagged?.text ?? pendingTranscript;
 
   const handleSubmit = () => {
     if (!text.trim() || busy || flagged) return;
     onSendText(text.trim());
-    setText("");
     onTranscriptChange("");
   };
 
@@ -70,8 +55,10 @@ export default function InputBar({
         <input
           type="text"
           value={text}
-          onChange={(e) => { setText(e.target.value); onTranscriptChange(e.target.value); }}
-          onFocus={() => { if (flagged) onClearFlag(); }}
+          onChange={(e) => {
+            if (flagged) onClearFlag();
+            onTranscriptChange(e.target.value);
+          }}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
           placeholder="Type your response..."
           disabled={busy}

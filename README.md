@@ -20,7 +20,7 @@ Web app for practicing Japanese through immersive roleplay with an animated VRM 
 - **3D Avatar** — animated VRM character with lip sync
 - **Roleplay scenarios** — first meeting, haircut, job interview (JLPT N5)
 - **Voice I/O** — ElevenLabs TTS + STT with language-aware transcription
-- **Grammar check** — blocks send until grammar is corrected; explains issues
+- **Grammar check** — ignores accents, shows minor corrections in the chat and asks for review only when meaning is unclear
 - **Explain** — detailed breakdown of any sentence (pre-fetched, no extra clicks)
 - **Anki export** — exports conversation as `.apkg` deck with audio per card
 
@@ -89,7 +89,8 @@ Em **Logs**, filtre por `service.name = vclass`. Cada chamada da API registra
 rota, duração em milissegundos e status HTTP. Falhas incluem `error.type` e,
 quando disponível, `upstream.status_code`. Para investigar uma correção, filtre
 por `http.route = /api/grammar` e confira `grammar.result`, idioma e nível.
-`rejected` indica que o modelo rejeitou a frase. `no_prompt` e `invalid_response`
+`warning` indica um aviso sem interrupção e `rejected` indica um pedido de revisão.
+`no_prompt` e `invalid_response`
 indicam que a verificação não foi concluída. O registro não inclui frases,
 explicações, áudio, cabeçalhos ou chaves de acesso.
 
