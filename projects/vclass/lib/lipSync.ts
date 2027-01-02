@@ -1,6 +1,8 @@
 export async function playWithLipSync(
   audioBlob: Blob,
-  onMouth: (value: number) => void
+  onMouth: (value: number) => void,
+  /** Called every frame with the seconds elapsed since the audio started. */
+  onTime?: (seconds: number) => void
 ): Promise<void> {
   const audioCtx = new AudioContext();
   await audioCtx.resume();
@@ -30,9 +32,11 @@ export async function playWithLipSync(
     };
 
     source.start();
+    const startedAt = audioCtx.currentTime;
 
     const animate = () => {
       if (ended) return;
+      onTime?.(audioCtx.currentTime - startedAt);
 
       analyser.getByteTimeDomainData(data);
 

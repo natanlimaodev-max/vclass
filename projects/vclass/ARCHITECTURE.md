@@ -21,6 +21,7 @@ terminal. The two apps share nothing at runtime except the files in `shared/`
 | LLM | OpenRouter chat completions (plain `fetch`, model from `OPENROUTER_MODEL`) |
 | TTS / STT | ElevenLabs REST API (`eleven_multilingual_v2`, `scribe_v1`) |
 | Lip sync | Web Audio `AnalyserNode` volume → VRM `aa` expression |
+| Facial expressions (sample at `/expressoes`) | ElevenLabs audio tags (`[happy]`) + character timings → VRM expressions |
 | Anki export | `sql.js` (SQLite in WASM) + `jszip` → `.apkg`, built in the browser |
 | Tests / lint | Vitest, ESLint (`eslint-config-next`) |
 
