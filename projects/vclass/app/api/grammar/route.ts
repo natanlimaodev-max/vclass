@@ -18,7 +18,7 @@ function extractJson(raw: string): { ok?: unknown; explanation?: unknown } | nul
 // Upstream calls time out at 60s; let the function live that long on serverless hosts.
 export const maxDuration = 60;
 
-export const POST = apiRoute(async (req) => {
+export const POST = apiRoute(async (req, log) => {
   const body = await readJson(req);
   const sentence = requireText(body.sentence, "sentence", 2000);
   const language = assertLanguage(body.language);
@@ -26,16 +26,21 @@ export const POST = apiRoute(async (req) => {
   const level = knownLevel(language, body.level);
 
   const prompt = renderPrompt(language, "grammar", sentence, level);
-  if (!prompt) return NextResponse.json({ ok: true, explanation: null, checked: false });
+  if (!prompt) {
+    log.grammar = { language, level, result: "no_prompt" };
+    return NextResponse.json({ ok: true, explanation: null, checked: false });
+  }
 
   // Low temperature: the same sentence should get the same verdict every time.
   const raw = await chatCompletion([{ role: "user", content: prompt }], { temperature: 0 });
   const parsed = extractJson(raw);
   if (!parsed) {
     // Fail open so the conversation is never blocked, but tell the client the check didn't run.
-    console.warn("Grammar check returned non-JSON:", raw.slice(0, 200));
+    log.grammar = { language, level, result: "invalid_response" };
+    console.warn("Grammar check returned non-JSON");
     return NextResponse.json({ ok: true, explanation: null, checked: false });
   }
+  log.grammar = { language, level, result: parsed.ok ? "accepted" : "rejected" };
   return NextResponse.json({
     ok: Boolean(parsed.ok),
     explanation: typeof parsed.explanation === "string" ? parsed.explanation : null,

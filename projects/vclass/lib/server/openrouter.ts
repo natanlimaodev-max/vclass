@@ -4,7 +4,7 @@ export interface LLMMessage {
 }
 
 export class UpstreamError extends Error {
-  constructor(message: string, readonly status = 502) {
+  constructor(message: string, readonly status = 502, readonly upstreamStatus?: number) {
     super(message);
   }
 }
@@ -34,8 +34,8 @@ export async function chatCompletion(
   }
 
   if (!res.ok) {
-    console.error("OpenRouter error:", res.status, await res.text().catch(() => ""));
-    throw new UpstreamError(`Language model error (${res.status})`, res.status === 429 ? 429 : 502);
+    console.error("OpenRouter error:", res.status);
+    throw new UpstreamError(`Language model error (${res.status})`, res.status === 429 ? 429 : 502, res.status);
   }
 
   const data = (await res.json().catch(() => null)) as
@@ -43,7 +43,7 @@ export async function chatCompletion(
     | null;
   const content = data?.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) {
-    console.error("OpenRouter returned no content:", JSON.stringify(data)?.slice(0, 500));
+    console.error("OpenRouter returned no content");
     throw new UpstreamError(data?.error?.message ?? "Language model returned an empty answer");
   }
   return content;

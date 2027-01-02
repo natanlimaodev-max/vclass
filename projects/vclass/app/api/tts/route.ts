@@ -35,8 +35,8 @@ export const POST = apiRoute(async (req) => {
   });
 
   if (!res.ok) {
-    console.error("ElevenLabs TTS error:", res.status, await res.text().catch(() => ""));
-    throw new HttpError(`Speech service error (${res.status})`, 502);
+    console.error("ElevenLabs TTS error:", res.status);
+    throw new HttpError(`Speech service error (${res.status})`, 502, res.status);
   }
 
   return new NextResponse(await res.arrayBuffer(), {

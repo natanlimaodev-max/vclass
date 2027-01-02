@@ -78,6 +78,29 @@ RATE_LIMIT_PER_MINUTE=60            # optional: API requests per minute per IP (
 > use your OpenRouter and ElevenLabs keys, so an open deployment lets anyone spend
 > your credits.
 
+### Registros da API no SigNoz
+
+Para ativar o envio no servidor, defina `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` com
+a URL completa do receptor OTLP/HTTP, por exemplo `http://signoz-ingester:4318/v1/logs`.
+Sem essa variável, o envio fica desligado. O servidor envia o registro depois
+de responder e descarta o evento se o coletor estiver indisponível.
+
+Em **Logs**, filtre por `service.name = vclass`. Cada chamada da API registra
+rota, duração em milissegundos e status HTTP. Falhas incluem `error.type` e,
+quando disponível, `upstream.status_code`. Para investigar uma correção, filtre
+por `http.route = /api/grammar` e confira `grammar.result`, idioma e nível.
+`rejected` indica que o modelo rejeitou a frase. `no_prompt` e `invalid_response`
+indicam que a verificação não foi concluída. O registro não inclui frases,
+explicações, áudio, cabeçalhos ou chaves de acesso.
+
+No Docker, o servidor precisa resolver o endereço do coletor. Se o contêiner
+do coletor for recriado e perder o vínculo com a rede do VClass, reconecte
+o receptor à rede usando os nomes da instalação local.
+
+```sh
+docker network connect --alias signoz-ingester vclass_default signoz-ingester-1
+```
+
 ### Deploying for free (Vercel Hobby)
 
 The Hobby plan is free for personal, non-commercial use. Hosting costs nothing;

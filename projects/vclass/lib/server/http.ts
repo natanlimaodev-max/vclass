@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ValidationError } from "./shared";
 import { UpstreamError } from "./openrouter";
+import { logRequest, type ApiLog } from "./logs";
 
 export class HttpError extends Error {
-  constructor(message: string, readonly status: number) {
+  constructor(message: string, readonly status: number, readonly upstreamStatus?: number) {
     super(message);
   }
 }
@@ -54,20 +55,31 @@ export function requireText(value: unknown, field: string, maxLength: number): s
 }
 
 /** Wrap a route handler: applies the rate limit and turns thrown errors into JSON responses. */
-export function apiRoute(handler: (req: NextRequest) => Promise<Response>) {
+export function apiRoute(handler: (req: NextRequest, log: ApiLog) => Promise<Response>) {
   return async (req: NextRequest): Promise<Response> => {
+    const start = performance.now();
+    const log: ApiLog = {};
+    let response: Response;
     try {
       rateLimit(req);
-      return await handler(req);
+      response = await handler(req, log);
     } catch (err) {
       if (err instanceof HttpError || err instanceof UpstreamError) {
-        return NextResponse.json({ error: err.message }, { status: err.status });
+        if (err.status === 500) log.error = "configuration";
+        else if (err instanceof UpstreamError || err.status === 502) log.error = "upstream";
+        else log.error = err.status === 429 ? "rate_limit" : "validation";
+        log.upstreamStatus = err.upstreamStatus;
+        response = NextResponse.json({ error: err.message }, { status: err.status });
+      } else if (err instanceof ValidationError) {
+        log.error = "validation";
+        response = NextResponse.json({ error: err.message }, { status: 400 });
+      } else {
+        log.error = "internal";
+        console.error("Unhandled API error:", err);
+        response = NextResponse.json({ error: "Internal server error" }, { status: 500 });
       }
-      if (err instanceof ValidationError) {
-        return NextResponse.json({ error: err.message }, { status: 400 });
-      }
-      console.error("Unhandled API error:", err);
-      return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
+    logRequest(req.nextUrl.pathname, response.status, Math.round(performance.now() - start), log);
+    return response;
   };
 }
