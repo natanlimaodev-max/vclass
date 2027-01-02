@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { apiRoute, HttpError, readJson, requireText } from "@/lib/server/http";
-import type { Alignment } from "@/lib/emotionTags";
+import { stripReadings, type Alignment } from "@/lib/emotionTags";
 
 const DEFAULT_VOICE_ID = "21m00Tcm4TlvDq8ikWAM";
 
@@ -12,7 +12,7 @@ export const maxDuration = 60;
  */
 export const POST = apiRoute(async (req) => {
   const body = await readJson(req);
-  const text = requireText(body.text, "text", 500);
+  const text = stripReadings(requireText(body.text, "text", 2000));
   const voiceId = process.env.ELEVENLABS_VOICE_ID || DEFAULT_VOICE_ID;
   const apiKey = process.env.ELEVENLABS_API_KEY;
   if (!apiKey) throw new HttpError("ELEVENLABS_API_KEY is not configured", 500);

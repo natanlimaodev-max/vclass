@@ -19,9 +19,9 @@ terminal. The two apps share nothing at runtime except the files in `shared/`
 | UI | React 19 + Tailwind CSS 4 |
 | 3D | Three.js + `@pixiv/three-vrm` |
 | LLM | OpenRouter chat completions (plain `fetch`, model from `OPENROUTER_MODEL`) |
-| TTS / STT | ElevenLabs REST API (`eleven_multilingual_v2`, `scribe_v1`) |
+| TTS / STT | ElevenLabs REST API (`eleven_v4`, falling back to `eleven_multilingual_v2`; `scribe_v1`) |
 | Lip sync | Web Audio `AnalyserNode` volume → VRM `aa` expression |
-| Facial expressions (sample at `/expressoes`) | ElevenLabs audio tags (`[happy]`) + character timings → VRM expressions |
+| Facial expressions (test page at `/expressoes`) | The LLM writes ElevenLabs audio tags (`[happy]`, see `shared/prompts/emotion.txt`) + character timings → VRM expressions. Tags are kept in `spoken` and hidden from the chat and Anki |
 | Anki export | `sql.js` (SQLite in WASM) + `jszip` → `.apkg`, built in the browser |
 | Tests / lint | Vitest, ESLint (`eslint-config-next`) |
 
@@ -35,7 +35,8 @@ and the conversation lives in React state in the browser.
 ```
 Scenario picked
   └─ POST /api/chat {history: []}        → assistant opens the conversation
-       ├─ POST /api/tts                  → audio + lip sync
+       ├─ POST /api/tts/expressive       → audio + lip sync + facial expression
+       │     on failure → /api/tts, then the browser's own voice
        └─ POST /api/explain (parallel)   → pre-fetched "explain" content
 
 User types or speaks

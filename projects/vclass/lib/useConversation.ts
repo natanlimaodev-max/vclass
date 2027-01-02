@@ -5,7 +5,8 @@ import type { ScenarioMeta } from "./scenarios";
 import type { Message } from "./types";
 import type { AvatarController } from "./AvatarController";
 import { speakWithBrowser } from "./browserSpeech";
-import { playWithLipSync } from "./lipSync";
+import { firstEmotion, stripAudioTags } from "./emotionTags";
+import { fetchConversationSpeech, playExpressiveSpeech } from "./expressiveSpeech";
 import { stripFurigana } from "./text";
 
 export type ConversationStatus =
@@ -24,6 +25,8 @@ export interface GrammarFlagged {
 }
 
 export interface ChatMessage extends Message {
+  /** The assistant's line with its emotion tags, for the voice and the model; `content` is what is shown. */
+  spoken?: string;
   audioUrl?: string;
   audioBase64?: string;
   explainContent?: string;
@@ -79,22 +82,13 @@ export function useConversation(
   const playAudio = useCallback(async (text: string): Promise<{ url: string; base64: string } | null> => {
     setStatus("playing");
     try {
-      const res = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error((data as { error?: string }).error ?? "Could not generate audio");
-      }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const base64 = await blobToBase64(blob);
+      const speech = await fetchConversationSpeech(text);
+      const url = URL.createObjectURL(speech.audio);
+      const base64 = await blobToBase64(speech.audio);
 
       const ctrl = controllerRef.current;
       if (ctrl) {
-        await playWithLipSync(blob, (v) => ctrl.setMouth(v));
+        await playExpressiveSpeech(speech, ctrl);
       } else {
         const audio = new Audio(url);
         await new Promise<void>((resolve) => {
@@ -107,15 +101,18 @@ export function useConversation(
     } catch (err) {
       // Speech service unavailable (e.g. out of credits): use the browser's own voice.
       console.warn("Speech service failed, using the browser voice:", errorMessage(err));
+      const ctrl = controllerRef.current;
       try {
-        const ctrl = controllerRef.current;
+        ctrl?.setEmotion(firstEmotion(text));
         await speakWithBrowser(
-          stripFurigana(text),
+          stripFurigana(text), // drops every bracket, emotion tags included
           scenario.language,
           ctrl ? (v) => ctrl.setMouth(v) : undefined
         );
       } catch (fallbackErr) {
         setError(`${errorMessage(err)}. ${errorMessage(fallbackErr)}`);
+      } finally {
+        ctrl?.setEmotion("neutral");
       }
       return null;
     } finally {
@@ -135,13 +132,14 @@ export function useConversation(
     setStatus("loading");
     setError(null);
     try {
-      const { content } = await postJSON<{ content: string }>("/api/chat", {
-        history: messages.map(({ role, content }) => ({ role, content })),
+      const { content: spoken } = await postJSON<{ content: string }>("/api/chat", {
+        history: messages.map((m) => ({ role: m.role, content: m.spoken ?? m.content })),
         language: scenario.language,
         level: scenario.level,
         scenario: scenario.scenario,
       });
-      const reply: ChatMessage = { role: "assistant", content };
+      const content = stripAudioTags(spoken);
+      const reply: ChatMessage = { role: "assistant", content, spoken };
       setHistory([...messages, reply]);
 
       const explainPromise = postJSON<{ explanation: string }>("/api/explain", {
@@ -151,7 +149,7 @@ export function useConversation(
         .then((d) => d.explanation)
         .catch(() => null);
 
-      const audioResult = await playAudio(content);
+      const audioResult = await playAudio(spoken);
       const explainContent = await explainPromise;
 
       setHistory((prev) =>

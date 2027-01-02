@@ -9,6 +9,16 @@ Amostra em que o rosto da Arisa muda de acordo com a emoção da fala gerada no 
 - [x] **Ligar a emoção da voz à expressão do boneco**
 - [x] **Montar a página de amostra para ver e ouvir** (endereço `/expressoes` do VClass)
 - [x] **Testar no navegador e ajustar o visual**
+- [x] **Levar as expressões para a conversa de verdade**
+- [x] **Testar a conversa em inglês e japonês**
+- [x] **Publicar no site em uso**
+
+## Na conversa de verdade
+
+- O modelo de texto escreve as marcas de emoção (`shared/prompts/emotion.txt`). Elas vão para a voz e o rosto, e não aparecem no chat, na explicação nem no Anki.
+- Se a voz com emoção falhar, entra a voz antiga, e depois a do navegador. Nesses casos, o rosto fica com a primeira emoção da fala.
+- Respostas reais em inglês e japonês vieram com as marcas. No Firefox, com uma resposta fixa em inglês e a voz real, o rosto passou por surpresa e raiva e voltou ao neutro. Falta alguém ouvir a voz.
+- Para voltar à versão anterior do site, a imagem está guardada como `vclass-vclass:antes-emocoes-a4e9e951`.
 
 ## Resultado do teste
 
@@ -24,7 +34,6 @@ A mesma marca muda a voz e o rosto. O serviço devolve o tempo de cada letra, in
 e por isso o rosto troca no instante em que a voz troca, até no meio da frase.
 
 - Testado com uma frase curta: os modelos `eleven_v4` e `eleven_v3` aceitam as marcas e devolvem os tempos. A amostra usa o `eleven_v4`.
-- A conversa de verdade continua com a voz antiga. Para levar a emoção até ela, falta o modelo de texto escrever as marcas nas respostas, e o chat e os cartões do Anki as esconderem.
 
 ## O que foi conferido
 

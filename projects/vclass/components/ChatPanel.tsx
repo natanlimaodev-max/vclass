@@ -57,7 +57,7 @@ export default function ChatPanel({ history, language, onReplay }: Props) {
               {msg.role === "assistant" && (
                 <div className="flex gap-3 px-1">
                   <button
-                    onClick={() => onReplay(msg.content)}
+                    onClick={() => onReplay(msg.spoken ?? msg.content)}
                     className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
                   >
                     ▶ replay

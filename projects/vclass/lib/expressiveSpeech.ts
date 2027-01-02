@@ -1,6 +1,6 @@
 import type { AvatarController } from "./AvatarController";
 import type { Emotion } from "./emotions";
-import { emotionAt, emotionCues, type Alignment, type EmotionCue } from "./emotionTags";
+import { emotionAt, emotionCues, firstEmotion, type Alignment, type EmotionCue } from "./emotionTags";
 import { playWithLipSync } from "./lipSync";
 
 export interface ExpressiveSpeech {
@@ -23,6 +23,28 @@ export async function fetchExpressiveSpeech(text: string): Promise<ExpressiveSpe
     audio: new Blob([bytes], { type: "audio/mpeg" }),
     cues: alignment ? emotionCues(alignment) : [],
   };
+}
+
+/**
+ * Speech for the conversation. If the expressive voice fails, use the plain one:
+ * it has no timings, so the face keeps the first emotion for the whole line.
+ */
+export async function fetchConversationSpeech(text: string): Promise<ExpressiveSpeech> {
+  try {
+    return await fetchExpressiveSpeech(text);
+  } catch (err) {
+    console.warn("Expressive voice failed, using the plain voice:", err);
+  }
+  const res = await fetch("/api/tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error((data as { error?: string }).error ?? "Could not generate audio");
+  }
+  return { audio: await res.blob(), cues: [{ time: 0, emotion: firstEmotion(text) }] };
 }
 
 /** Play the speech while the avatar moves its mouth and changes its face along with it. */

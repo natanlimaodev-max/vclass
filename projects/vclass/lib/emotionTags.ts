@@ -23,11 +23,25 @@ export interface EmotionCue {
   emotion: Emotion;
 }
 
-const TAG = /\[([^\]]+)\]/g;
+// Only Latin letters: furigana readings such as 今日 [きょう] use brackets too.
+const TAG = /\[([a-z ]+)\]/gi;
 
-/** The text as it should be shown: without the audio tags. */
+/** The text as it should be shown: without the audio tags, keeping the furigana. */
 export const stripAudioTags = (text: string): string =>
-  text.replace(/\s*\[[^\]]+\]\s*/g, " ").trim();
+  text.replace(/[ \t]*\[[a-z ]+\][ \t]*/gi, " ").trim();
+
+/** The text as it should be spoken: without the furigana readings, keeping the audio tags. */
+export const stripReadings = (text: string): string =>
+  text.replace(/\s*\[(?![a-z ]+\])[^\]]+\]/gi, "");
+
+/** The first emotion of a text, for voices that can't tell when each one starts. */
+export function firstEmotion(text: string): Emotion {
+  for (const match of text.matchAll(TAG)) {
+    const emotion = TAG_EMOTION[match[1].trim().toLowerCase()];
+    if (emotion) return emotion;
+  }
+  return "neutral";
+}
 
 /** When each emotion starts in the audio, from the character timings ElevenLabs returns. */
 export function emotionCues({ characters, character_start_times_seconds: times }: Alignment): EmotionCue[] {

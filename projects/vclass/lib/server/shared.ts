@@ -100,6 +100,8 @@ export function buildSystemPrompt({ language, level, scenario }: ScenarioParams)
   const parts = [context];
   if (notes) parts.push(`## Language Constraints (${level})\n${notes}`);
   if (language === "japanese") parts.push(readShared("prompts", "japanese", "furigana.txt"));
+  // Last, because it makes an exception to the furigana rule about brackets.
+  parts.push(readShared("prompts", "emotion.txt"));
   return parts.join("\n\n");
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emotionAt, emotionCues, stripAudioTags } from "@/lib/emotionTags";
+import { emotionAt, emotionCues, firstEmotion, stripAudioTags, stripReadings } from "@/lib/emotionTags";
 
 /** One character every tenth of a second. */
 const align = (text: string) => {
@@ -26,6 +26,17 @@ describe("emotion tags", () => {
   it("picks the emotion of the moment", () => {
     const cues = [{ time: 1, emotion: "happy" as const }, { time: 2, emotion: "sad" as const }];
     expect([0, 1, 1.9, 5].map((t) => emotionAt(cues, t))).toEqual(["neutral", "happy", "happy", "sad"]);
+  });
+
+  it("tells furigana and emotion tags apart", () => {
+    const line = "[happy] 今日 [きょう] はいいですね。[sad] でも雨 [あめ] です。";
+    expect(stripAudioTags(line)).toBe("今日 [きょう] はいいですね。 でも雨 [あめ] です。");
+    expect(stripReadings(line)).toBe("[happy] 今日 はいいですね。[sad] でも雨 です。");
+  });
+
+  it("finds the first emotion, skipping tags that are not a mood", () => {
+    expect(firstEmotion("[whispers] Hey. [Sad] Bye. [happy] Hi.")).toBe("sad");
+    expect(firstEmotion("今日 [きょう]")).toBe("neutral");
   });
 
   it("hides the tags from the text", () => {
