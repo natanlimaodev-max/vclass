@@ -1,0 +1,194 @@
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 24px }
+body {
+  --page: #f5f5f9;
+  --text: #1c1a26;
+  --soft: #595668;
+  --line: #d9d8e3;
+  --accent: #5b3fc4;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 17px/1.6 Inter, "Noto Sans", sans-serif;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1060px);
+  gap: 56px;
+  justify-content: center;
+  padding: 0 32px;
+}
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0 }
+h1, h2, h3 { letter-spacing: -.03em; line-height: 1.15; text-wrap: balance }
+h1 { font-size: clamp(34px, 4.4vw, 54px); max-width: 17ch }
+h2 { font-size: 34px }
+h3 { font-size: 21px; margin: 44px 0 14px }
+a { color: var(--accent) }
+code { font: 14px/1.4 "JetBrains Mono", "Noto Sans Mono", monospace; overflow-wrap: anywhere }
+:lang(ja) { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif }
+:focus-visible { outline: 2px solid #8f74f5; outline-offset: 2px }
+svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.symbols { display: none }
+.text { max-width: 68ch }
+.text + .text { margin-top: 14px }
+
+/* Índice */
+.index { position: sticky; top: 0; height: 100vh; padding: 48px 0; font-size: 15px; overflow: auto }
+.index strong { font-size: 20px; letter-spacing: -.03em }
+.index ol { list-style: none; padding: 0; margin-top: 22px }
+.index a { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; color: var(--soft); text-decoration: none }
+.index a:hover { color: var(--accent) }
+.index span { font-variant-numeric: tabular-nums; opacity: .75 }
+
+article { padding: 48px 0 120px; min-width: 0 }
+article > section { margin-top: 88px; padding-top: 36px; border-top: 1px solid var(--line) }
+.lead { font-size: 20px; margin-top: 20px; max-width: 60ch }
+h2 + .text { margin-top: 14px }
+
+/* Caminho de telas */
+.path { display: grid; grid-template-columns: 110px 1fr; gap: 14px 20px; margin-top: 28px; align-items: center }
+.path ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0 }
+.path li { background: #e6e4f0; padding: 7px 14px; border-radius: 8px; font-size: 15px }
+.path li.out { background: none; box-shadow: inset 0 0 0 1px #bbb8ca; color: var(--soft); text-decoration: line-through }
+.path li.go { background: var(--accent); color: #fff }
+
+/* Foto de hoje e achados */
+.today { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start }
+.today img, .wide img { display: block; width: 100%; height: auto; border-radius: 12px }
+.today ul { padding-left: 20px }
+.today li + li { margin-top: 10px }
+.phone { margin-top: 28px; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) }
+.wide { margin-bottom: 24px }
+figcaption, .note { font-size: 14px; color: var(--soft); margin-top: 10px; max-width: 75ch }
+
+/* Ideias */
+.ideas { list-style: none; padding: 0 }
+.ideas > li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 84px; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--line) }
+.ideas > li > b:first-child { font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.35 }
+.ideas h4 { font-size: 17px; line-height: 1.5 }
+.ideas p { color: var(--soft); max-width: 70ch }
+.ideas .size { text-align: right; font-size: 14px; color: var(--soft); padding-top: 3px }
+.ideas .size.small { color: #18704b; font-weight: 600 }
+
+table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 16px }
+th, td { text-align: left; vertical-align: top; padding: 14px 20px 14px 0; border-top: 1px solid var(--line) }
+th { font-weight: 650 }
+thead th { border: 0; font-size: 14px; color: var(--soft); padding-block: 4px }
+.scroll { overflow-x: auto }
+.steps { padding-left: 24px; margin-top: 22px }
+.steps li { padding: 8px 0 8px 6px; max-width: 72ch }
+
+/* Maquetes: paleta escura da prévia Estúdio */
+.mock {
+  --bg: #101015; --paper: #1a1a22; --inset: #252530; --text: #f5f5fa; --soft: #b2b2c3; --line: #ffffff1c; --accent: #c0adff; --ink: #241840; --warn: #ffca7a;
+  container-type: inline-size; color-scheme: dark;
+  background: var(--bg); color: var(--text); border-radius: 18px; overflow: hidden; font-size: 15px; line-height: 1.5;
+}
+.mock button, .mock input { font: inherit; color: inherit; border: 0; background: none }
+.mock button { cursor: pointer; display: flex; align-items: center; gap: 9px; text-align: left; border-radius: 10px; padding: 9px 12px }
+.mock small { font-size: 14px; color: var(--soft); display: block }
+.mock .title { font-size: 25px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2 }
+.mock .sub { color: var(--soft); margin-top: 6px }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line) }
+.bar b { font-size: 18px; letter-spacing: -.03em }
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px }
+.mock .crumbs button { padding: 5px 11px; font-size: 14px; color: var(--soft) }
+.mock .crumbs [aria-current] { color: var(--ink); background: var(--accent); font-weight: 650 }
+.split { display: grid; grid-template-columns: 1fr 1.15fr; min-height: 470px }
+.scene { background: linear-gradient(transparent 50%, #100d17e0), url(cafe.webp) center 20%/cover; position: relative; min-height: 260px; display: flex; flex-direction: column; justify-content: end; padding: 24px }
+.bubble { background: #15151bea; border-radius: 16px 16px 16px 4px; padding: 12px 18px; align-self: start; max-width: 100% }
+.bubble p { font-size: 20px; font-weight: 600 }
+.pane { padding: 32px; display: flex; flex-direction: column; justify-content: center; min-width: 0 }
+.choices { display: grid; gap: 10px; margin-top: 22px }
+.mock .choice { background: var(--inset); padding: 16px 18px; border-radius: 14px; width: 100%; box-shadow: inset 0 0 0 1px transparent }
+.mock .choice:hover { background: #2e2e3b }
+.mock .choice[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent) }
+.choice > span { flex: 1; min-width: 0 }
+.choice strong { font-size: 18px }
+.choice em { font-style: normal; font-size: 22px; font-weight: 700; width: 46px; color: var(--accent) }
+.mock .resume { background: var(--accent); color: var(--ink); padding: 15px 18px; border-radius: 14px; margin-top: 20px; width: 100%; font-weight: 650 }
+.mock .resume small { color: #443465; font-weight: 400 }
+.resume span { flex: 1 }
+
+.levels { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; padding: 32px }
+.levels .choices { gap: 6px }
+.levels .choice { padding-block: 11px }
+.sample { background: var(--paper); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: center; min-height: 290px }
+.sample .phrase { font-size: 25px; line-height: 1.5; font-weight: 600; margin: 6px 0 8px; text-wrap: pretty }
+.sample .rule { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px }
+.mock .primary { background: var(--accent); color: var(--ink); font-weight: 650; padding: 12px 20px; justify-content: center }
+.sample .primary { align-self: start; margin-top: 22px }
+
+.modes { padding: 32px }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 28px }
+.mock .tabs button { background: var(--inset); flex-direction: column; align-items: flex-start; padding: 15px 16px; border-radius: 14px; gap: 7px }
+.mock .tabs [aria-pressed=true] { background: var(--accent); color: var(--ink) }
+.tabs [aria-pressed=true] small { color: #443465 }
+.rows > div { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 20px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line) }
+.rows strong { font-size: 18px }
+.mock .rows button { background: var(--inset); font-weight: 600 }
+
+.talk { display: grid; grid-template-columns: 1.15fr 1fr; height: 740px }
+.talk .scene { background-position: center, 50% 20%; justify-content: space-between }
+.goals { background: #15151bea; border-radius: 14px; padding: 14px 18px; align-self: start; max-width: 300px }
+.goals ul { list-style: none; padding: 0; margin-top: 8px }
+.goals li { display: flex; gap: 8px; align-items: center; color: var(--soft); font-size: 14px; padding: 2px 0 }
+.goals li.done { color: #9ff0c4 }
+.goals li.now { color: #fff; font-weight: 600 }
+.goals svg { width: 16px; height: 16px }
+.state { display: flex; align-items: center; gap: 9px; background: #15151bea; align-self: start; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 14px }
+.state i { width: 8px; height: 8px; border-radius: 50%; background: #83edb4 }
+.chat { background: var(--paper); display: flex; flex-direction: column; min-width: 0; min-height: 0 }
+.chat .bar { padding: 10px 12px 10px 22px }
+.chat .bar button, .tools button { font-size: 14px; color: var(--soft) }
+.mock .chat [aria-pressed=true] { color: var(--accent) }
+.log { flex: 1; min-height: 0; overflow: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px }
+.log p { font-size: 18px; line-height: 1.9 }
+.log .tr { font-size: 15px; line-height: 1.5; color: var(--soft) }
+.no-tr .tr { display: none }
+rt { font-size: 11px; color: var(--soft) }
+.tools { display: flex; gap: 2px; margin: 4px 0 0 -8px }
+.mock .tools button { padding: 6px 8px; gap: 6px }
+.tools svg { width: 16px; height: 16px }
+.me { align-self: end; display: flex; flex-direction: column; align-items: end; max-width: 90% }
+.me > p { background: var(--accent); color: var(--ink); padding: 5px 16px; border-radius: 16px 4px 16px 16px }
+.mock .chip { background: #ffca7a24; color: var(--warn); font-size: 14px; font-weight: 600; padding: 6px 12px; margin-top: 8px; border-radius: 20px; gap: 7px }
+.chip svg { width: 16px; height: 16px }
+.fix { background: var(--inset); border-radius: 12px; padding: 12px 16px; margin-top: 8px }
+.fix del { color: #ff9f9f } .fix ins { color: #9ff0c4; text-decoration: none; font-weight: 700 }
+.reply { padding: 12px 22px 20px; border-top: 1px solid var(--line) }
+.hints { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+.mock .hints button { background: var(--inset); font-size: 14px; padding: 7px 12px }
+.mock .hints #hint { color: var(--accent); background: none; padding-left: 4px; font-weight: 600 }
+.box { display: flex; gap: 8px; background: var(--inset); border-radius: 16px; padding: 8px }
+.box input { flex: 1; min-width: 0; padding: 0 10px; font-size: 16px; border-radius: 10px }
+.box input::placeholder { color: var(--soft); opacity: 1 }
+.mock .box button { background: var(--accent); color: var(--ink); height: 46px; padding: 0 18px; font-weight: 650 }
+
+.end { padding: 32px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px }
+.end dl { display: grid; gap: 14px; margin-top: 20px }
+.end dt { font-size: 18px; font-weight: 600 } .end dd { color: var(--soft) }
+.end .primary { margin-top: 24px }
+[hidden] { display: none !important }
+
+@container (max-width: 680px) {
+  .split, .levels, .talk, .end { grid-template-columns: minmax(0, 1fr); height: auto }
+  .tabs { grid-template-columns: 1fr 1fr }
+  .rows > div { grid-template-columns: 1fr auto }
+  .rows > div > :nth-child(2) { grid-row: 2; grid-column: 1/3 }
+  .pane, .levels, .modes, .end { padding: 20px }
+  .bar { flex-wrap: wrap; padding-inline: 16px }
+  .talk .scene { min-height: 300px }
+  .log { max-height: 480px }
+}
+@media (max-width: 1080px) {
+  body { display: block; padding: 0 20px }
+  .index { display: none }
+}
+@media (max-width: 680px) {
+  body { padding: 0 16px; font-size: 16px }
+  article { padding-top: 32px }
+  .today { grid-template-columns: minmax(0, 1fr) }
+  .path { grid-template-columns: 1fr; gap: 8px }
+  .ideas > li { grid-template-columns: 34px minmax(0, 1fr) }
+  .ideas .size { grid-column: 2; text-align: left }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }

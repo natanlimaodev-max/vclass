@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VClass · Ideias de melhoria, tela por tela</title>
+  <link rel="stylesheet" href="melhorias.css">
+  <script defer src="melhorias.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="slow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-4 3"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="translate" viewBox="0 0 24 24"><path d="M2 5h13M8 2v3m4 0c-1 6-4 10-10 13m3-9q2 4 6 6m1 6 5-12 5 12m-8-4h6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 4h4"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+  <symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="mask" viewBox="0 0 24 24"><path d="M4 4q8 3 16 0v8q0 7-8 9-8-2-8-9zm4 6h2m4 0h2m-7 5q3 2 6 0"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/></symbol>
+  <symbol id="ear" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zm13 0h3v6h-3z"/></symbol>
+</svg>
+
+<nav class="index" aria-label="Índice">
+  <strong>VClass</strong>
+  <ol>
+    <li><a href="#resumo">Por onde eu iria</a></li>
+    <li><a href="#idioma">Escolher a língua <span>1–6</span></a></li>
+    <li><a href="#nivel">Escolher a dificuldade <span>7–12</span></a></li>
+    <li><a href="#modo">Roleplay ou não <span>13–21</span></a></li>
+    <li><a href="#conversa">Conversa <span>22–41</span></a></li>
+    <li><a href="#fim">Fim da conversa <span>42–45</span></a></li>
+    <li><a href="#geral">Em todas as telas <span>46–50</span></a></li>
+    <li><a href="#defeitos">Defeitos achados</a></li>
+    <li><a href="#ordem">Ordem sugerida</a></li>
+  </ol>
+</nav>
+
+<article>
+  <header id="resumo">
+    <h1>50 ideias para melhorar as telas do VClass</h1>
+    <p class="lead">Cada tela aparece como está hoje, seguida de uma maquete clicável e das ideias. As ideias são numeradas: para pedir uma, basta dizer o número.</p>
+
+    <h3>Por onde eu iria</h3>
+    <p class="text">O maior ganho está em duas mudanças. A primeira é deixar a Arisa visível desde a escolha da língua, porque hoje um fundo quase preto cobre a personagem até a conversa começar. A segunda é dar apoio a quem trava na hora de responder: tradução na própria fala, dica de resposta e correção à vista.</p>
+    <p class="text">Também dá para encurtar o caminho. A tela de tipo de estudo tem uma opção só, então é um clique que não escolhe nada.</p>
+    <div class="path">
+      <b>Hoje</b>
+      <ol><li>Língua</li><li>Dificuldade</li><li class="out">Tipo: só Roleplay</li><li>Cenário</li><li>Conversa</li></ol>
+      <b>Proposta</b>
+      <ol><li>Língua</li><li>Dificuldade</li><li>Modo e cenário juntos</li><li>Conversa</li></ol>
+      <b>Quem volta</b>
+      <ol><li class="go">Continuar de onde parou</li><li>Conversa</li></ol>
+    </div>
+    <p class="note">O tamanho ao lado de cada ideia compara uma com a outra: pequeno mexe em um ou dois arquivos; médio cria peça nova na tela; grande muda também o servidor ou exige conteúdo novo. As fotos usam respostas de exemplo e não mostram o avatar, porque o navegador usado para fotografar não abre 3D.</p>
+  </header>
+
+  <section id="idioma">
+    <h2>Escolher a língua</h2>
+    <h3>Como está hoje</h3>
+    <div class="today">
+      <figure><img src="telas/idioma.webp" width="720" height="510" alt="Caixa pequena no centro de um fundo preto, com os botões Japanese e English"></figure>
+      <ul>
+        <li>É a primeira impressão do app e não mostra o que ele tem de melhor, que é conversar com uma personagem.</li>
+        <li>As duas línguas são botões cinza iguais, sem nada que lembre cada uma.</li>
+        <li>O app esquece tudo: quem pratica japonês N5 todo dia refaz as quatro escolhas todo dia.</li>
+      </ul>
+    </div>
+
+    <h3>Como poderia ficar</h3>
+    <div class="mock" id="m-lang">
+      <div class="split">
+        <div class="scene"><div class="bubble"><p lang="ja" data-hello>こんにちは！話しましょう。</p><small data-hello-pt>Olá! Vamos conversar.</small></div></div>
+        <div class="pane">
+          <p class="title">Que língua você quer praticar?</p>
+          <div class="choices">
+            <button class="choice" data-l="ja" aria-pressed="true"><span><strong>Japonês</strong><small>Do N5 ao N1, com leitura sobre os kanjis</small></span><span lang="ja" style="flex:none">日本語</span></button>
+            <button class="choice" data-l="en" aria-pressed="false"><span><strong>Inglês</strong><small>Do A1 ao C2</small></span><span lang="en" style="flex:none">English</span></button>
+          </div>
+          <button class="resume"><span>Continuar de onde parou<small>Japonês N5, Primeiro encontro</small></span><svg><use href="#go"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Clique nas línguas: a Arisa muda o cumprimento. A ilustração do café ocupa o lugar do avatar 3D.</p>
+
+    <h3>Ideias</h3>
+    <ol class="ideas">
+      <li><b>1</b><div><h4>Arisa visível desde o começo</h4><p>Trocar o fundo quase preto por uma divisão: avatar de um lado, escolhas do outro. O avatar já carrega atrás dessa tela, só está coberto.</p></div><span class="size">Médio</span></li>
+      <li><b>2</b><div><h4>Ela cumprimenta na língua escolhida</h4><p>Ao passar o mouse ou tocar na língua, aparece um balão com o cumprimento. Para ter voz sem gastar crédito toda vez, grava-se um áudio por língua e guarda-se no projeto.</p></div><span class="size">Médio</span></li>
+      <li><b>3</b><div><h4>Botão “Continuar de onde parou”</h4><p>Guardar no navegador a última língua, dificuldade e cenário. Um clique leva direto à conversa. É a ideia que mais poupa tempo no uso diário.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>4</b><div><h4>Nome da língua escrito nela mesma</h4><p>Mostrar 日本語 e English junto do nome em português. Identifica cada opção sem bandeira, que no inglês obrigaria a escolher um país.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>5</b><div><h4>Sua sequência de prática</h4><p>Uma linha discreta com os dias praticados na semana e as conversas concluídas. Depende de guardar o histórico (ideia 40).</p></div><span class="size">Médio</span></li>
+      <li><b>6</b><div><h4>Aviso enquanto a Arisa carrega</h4><p>Hoje a área do avatar fica vazia até o modelo chegar. Uma silhueta com “Arisa está chegando” evita parecer que travou.</p></div><span class="size small">Pequeno</span></li>
+    </ol>
+  </section>
+
+  <section id="nivel">
+    <h2>Escolher a dificuldade</h2>
+    <h3>Como está hoje</h3>
+    <div class="today">
+      <figure><img src="telas/nivel.webp" width="720" height="510" alt="Lista com cinco botões: N5, N4, N3, N2 e N1" loading="lazy"></figure>
+      <ul>
+        <li>No japonês aparecem só os códigos. Quem não conhece a prova JLPT não sabe nem qual é o mais fácil.</li>
+        <li>O projeto já tem uma descrição para cada nível, mas a tela não mostra.</li>
+        <li>Não dá para sentir a diferença entre os níveis antes de entrar numa conversa.</li>
+      </ul>
+    </div>
+
+    <h3>Como poderia ficar</h3>
+    <div class="mock" id="m-level">
+      <div class="bar"><b>VClass</b><div class="crumbs"><button>Japonês</button><button aria-current="step">Dificuldade</button><button>Modo</button></div></div>
+      <div class="levels">
+        <div>
+          <p class="title">Qual frase você entende?</p>
+          <p class="sub">Escolha a mais difícil que ainda faz sentido.</p>
+          <div class="choices" id="levels"></div>
+        </div>
+        <div class="sample">
+          <small>Arisa falaria assim</small>
+          <p class="phrase" lang="ja" id="phrase"></p>
+          <p class="sub" id="meaning"></p>
+          <p class="rule" id="rule"></p>
+          <button class="primary">Praticar neste nível</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Clique nos níveis para comparar as frases.</p>
+
+    <h3>Ideias</h3>
+    <ol class="ideas">
+      <li><b>7</b><div><h4>Nome simples junto do código</h4><p>“N5, iniciante” até “N1, quase nativo”. O inglês já tem nome ao lado do código; o japonês não.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>8</b><div><h4>Frase de exemplo por nível</h4><p>Mostrar uma fala típica da Arisa com tradução. A pessoa se reconhece na frase mais rápido do que numa descrição.</p></div><span class="size">Médio</span></li>
+      <li><b>9</b><div><h4>Dizer o que muda na conversa</h4><p>Uma linha com a regra real do nível. No N5, por exemplo, ela usa frases de até 10 palavras. Essas regras já existem em <code>shared/languages</code>.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>10</b><div><h4>Ouvir a frase do nível</h4><p>Um botão de som no exemplo. Com áudios gravados uma vez, não consome crédito a cada clique.</p></div><span class="size">Médio</span></li>
+      <li><b>11</b><div><h4>“Não sei meu nível”</h4><p>A Arisa faz cinco perguntas que vão ficando mais difíceis e sugere um nível no final. A sugestão é só um ponto de partida, sem valor de prova.</p></div><span class="size">Grande</span></li>
+      <li><b>12</b><div><h4>Trocar de nível no meio da conversa</h4><p>Botões “mais fácil” e “mais difícil” que valem a partir da próxima fala. O servidor já recebe o nível a cada mensagem, então não precisa recomeçar.</p></div><span class="size">Médio</span></li>
+    </ol>
+  </section>
+
+  <section id="modo">
+    <h2>Roleplay ou não, e o cenário</h2>
+    <h3>Como está hoje</h3>
+    <div class="today">
+      <figure><img src="telas/modo.webp" width="720" height="510" alt="Tela Study Type com um único botão, Roleplay" loading="lazy"></figure>
+      <figure><img src="telas/cenario.webp" width="500" height="425" alt="Tela Select Scenario com três botões: First Meeting, Haircut e Arubaito Interview" loading="lazy"></figure>
+    </div>
+    <ul class="text" style="margin-top:22px;padding-left:20px">
+      <li>Ainda não existe o “ou não”: Roleplay é a única opção.</li>
+      <li>O cenário é só um título. Não diz quem a Arisa vai ser nem o que você precisa fazer.</li>
+      <li>São três cenários por língua, iguais em todos os níveis.</li>
+    </ul>
+
+    <h3>Como poderia ficar</h3>
+    <div class="mock" id="m-mode">
+      <div class="bar"><b>VClass</b><div class="crumbs"><button>Japonês</button><button>N5</button><button aria-current="step">Modo</button></div></div>
+      <div class="modes">
+        <p class="title">Como você quer praticar hoje?</p>
+        <div class="tabs" id="tabs">
+          <button data-m="role" aria-pressed="true"><svg><use href="#mask"/></svg><strong>Roleplay</strong><small>Viva uma situação</small></button>
+          <button data-m="free" aria-pressed="false"><svg><use href="#chat"/></svg><strong>Conversa livre</strong><small>Fale do que quiser</small></button>
+          <button data-m="listen" aria-pressed="false"><svg><use href="#ear"/></svg><strong>Só ouvir</strong><small>Entenda sem ler</small></button>
+          <button data-m="review" aria-pressed="false"><svg><use href="#pen"/></svg><strong>Revisar erros</strong><small>Refaça o que errou</small></button>
+        </div>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div>
+    <p class="note">Clique nos modos para ver o que cada um ofereceria. Só Roleplay existe hoje.</p>
+
+    <h3>Ideias para o modo</h3>
+    <ol class="ideas">
+      <li><b>13</b><div><h4>Juntar modo e cenário numa tela</h4><p>Os modos ficam em cima e as opções de cada um embaixo. Tira um clique e deixa claro o que muda. Enquanto só houver Roleplay, vale pular a tela de tipo.</p></div><span class="size">Médio</span></li>
+      <li><b>14</b><div><h4>Conversa livre</h4><p>Sem papel nem missão: a Arisa pergunta do seu dia e segue o assunto. É o modo novo mais barato, porque basta um texto de contexto a mais por língua e uma entrada no menu.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>15</b><div><h4>Só ouvir</h4><p>A fala chega sem texto. Você ouve, responde e só então revela a transcrição. Usa o mesmo áudio de hoje.</p></div><span class="size">Médio</span></li>
+      <li><b>16</b><div><h4>Repetir em voz alta</h4><p>A Arisa fala uma frase, você repete e a tela marca as palavras que o reconhecimento não entendeu. Mede se você foi entendido; não dá nota de pronúncia.</p></div><span class="size">Grande</span></li>
+      <li><b>17</b><div><h4>Revisar erros</h4><p>Traz de volta as frases que você errou para tentar de novo em outra situação. Depende de guardar o histórico (ideia 40).</p></div><span class="size">Grande</span></li>
+    </ol>
+    <h3>Ideias para o cenário</h3>
+    <ol class="ideas">
+      <li><b>18</b><div><h4>Missão em uma frase</h4><p>“Peça um corte e diga o comprimento” no lugar de “Haircut”. Os passos de cada cenário já estão escritos em <code>shared/contexts</code>.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>19</b><div><h4>Dizer quem é a Arisa ali</h4><p>Universitária, cabeleireira ou gerente da loja. Ajuda a escolher o jeito de falar, que no japonês muda bastante.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>20</b><div><h4>Mais situações do dia a dia</h4><p>Restaurante, loja de conveniência, estação, médico, hotel e telefone. Cada uma é um texto curto por língua e uma linha no menu.</p></div><span class="size">Médio</span></li>
+      <li><b>21</b><div><h4>Monte a sua situação</h4><p>Um campo para escrever “quero devolver uma roupa na loja”. O servidor hoje só aceita cenários cadastrados, por segurança, então precisaria de limite de tamanho e de regras que o texto não consiga mudar.</p></div><span class="size">Grande</span></li>
+    </ol>
+  </section>
+
+  <section id="conversa">
+    <h2>Conversa</h2>
+    <h3>Como está hoje</h3>
+    <figure class="wide"><img src="telas/conversa.webp" width="1366" height="768" alt="Conversa numa coluna estreita à direita, com balões, links pequenos de replay e explain e um aviso laranja de gramática" loading="lazy"><figcaption>A área vazia à esquerda é onde fica o avatar. O aviso laranja no campo aparece quando o erro impede de entender a frase.</figcaption></figure>
+    <ul class="text" style="padding-left:20px">
+      <li>A tela tem muito espaço, mas a conversa fica numa coluna estreita, com letra de 14 px. A leitura dos kanjis fica com cerca de 8 px.</li>
+      <li>O microfone, que é o principal num app de conversa, parece um botão secundário.</li>
+      <li>Para ver só a tradução, é preciso abrir uma janela que cobre a conversa e traz a aula inteira.</li>
+      <li>“End” e “Exit” ficam lado a lado e dizem quase a mesma coisa. “Exit” apaga a conversa sem perguntar.</li>
+    </ul>
+
+    <h3>Como poderia ficar</h3>
+    <div class="mock" id="m-talk">
+      <div class="talk">
+        <div class="scene">
+          <div class="goals"><b>Primeiro encontro</b>
+            <ul>
+              <li class="done"><svg><use href="#check"/></svg>Dizer seu nome</li>
+              <li class="now"><svg><use href="#ring"/></svg>Contar seu hobby</li>
+              <li><svg><use href="#ring"/></svg>Dizer se estuda ou trabalha</li>
+            </ul>
+          </div>
+          <div class="state"><i></i>Sua vez de falar</div>
+        </div>
+        <div class="chat">
+          <div class="bar"><b>Conversa</b><div style="display:flex"><button id="tr" aria-pressed="true"><svg><use href="#translate"/></svg>Tradução</button><button>Encerrar</button></div></div>
+          <div class="log" id="log" tabindex="0" role="region" aria-label="Exemplo de conversa">
+            <div>
+              <p lang="ja">はじめまして！アリサです。お<ruby>名前<rt>なまえ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？</p>
+              <p class="tr">Prazer! Sou a Arisa. Qual é o seu nome?</p>
+              <div class="tools"><button><svg><use href="#play"/></svg>Ouvir</button><button><svg><use href="#slow"/></svg>Devagar</button><button><svg><use href="#book"/></svg>Explicar</button></div>
+            </div>
+            <div class="me">
+              <p lang="ja">はじめまして、ルカにです。</p>
+              <button class="chip" id="chip" aria-expanded="false" aria-controls="fix"><svg><use href="#pen"/></svg>1 ajuste</button>
+              <div class="fix" id="fix" hidden><p lang="ja">はじめまして、ルカ<del>に</del>です。</p><small>O nome vem direto antes de です, sem partícula.</small></div>
+            </div>
+            <div>
+              <p lang="ja">ルカさん、よろしくお<ruby>願<rt>ねが</rt></ruby>いします！<ruby>趣味<rt>しゅみ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？</p>
+              <p class="tr">Prazer, Luca! Qual é o seu hobby?</p>
+              <div class="tools"><button><svg><use href="#play"/></svg>Ouvir</button><button><svg><use href="#slow"/></svg>Devagar</button><button><svg><use href="#book"/></svg>Explicar</button></div>
+            </div>
+          </div>
+          <div class="reply">
+            <div class="hints"><button id="hint" aria-expanded="false"><svg><use href="#bulb"/></svg>Me dá uma dica</button><span id="options" class="hints" style="margin:0" hidden><button lang="ja">ゲームが好きです。</button><button lang="ja">音楽を聞きます。</button></span></div>
+            <div class="box"><input id="answer" lang="ja" aria-label="Resposta de exemplo" placeholder="Fale ou escreva"><button><svg><use href="#mic"/></svg>Falar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Clique em “1 ajuste”, “Tradução” e “Me dá uma dica”. Os botões de som e o microfone são só ilustração. Para comparar outros arranjos, abra as <a href="index.html">três prévias anteriores</a>.</p>
+
+    <h3>Ideias para as falas</h3>
+    <ol class="ideas">
+      <li><b>22</b><div><h4>Letra maior e coluna mais larga</h4><p>Fala com 18 px e leitura dos kanjis com pelo menos 11 px. A coluna passa a ocupar perto de metade da tela, ainda ajustável.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>23</b><div><h4>Tradução embaixo da fala</h4><p>Com botão para mostrar ou esconder todas. Uma alternativa é borrar o texto e revelar ao toque, para tentar entender antes. O servidor precisa devolver a tradução separada.</p></div><span class="size">Médio</span></li>
+      <li><b>24</b><div><h4>Botões com símbolo</h4><p>Ouvir, Devagar e Explicar no mesmo estilo, com área de toque maior. Hoje são textos cinza de 12 px.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>25</b><div><h4>Ouvir devagar</h4><p>Tocar o áudio já recebido em velocidade menor, sem gerar outro. Útil principalmente no N5 e no A1.</p></div><span class="size">Médio</span></li>
+      <li><b>26</b><div><h4>Tocar numa palavra para ver o significado</h4><p>Um balão pequeno com leitura, significado e “salvar para o Anki”. Exige que o servidor separe as palavras de cada fala.</p></div><span class="size">Grande</span></li>
+      <li><b>27</b><div><h4>Explicação ao lado, em partes</h4><p>Abrir um painel sem cobrir a conversa, com abas para vocabulário, gramática e como responder. Hoje as seis partes vêm numa coluna só.</p></div><span class="size">Médio</span></li>
+      <li><b>28</b><div><h4>Ligar e desligar a leitura dos kanjis</h4><p>Três opções: sempre, só ao tocar ou nunca. Ajuda a largar a leitura de apoio aos poucos.</p></div><span class="size small">Pequeno</span></li>
+    </ol>
+
+    <h3>Ideias para responder</h3>
+    <ol class="ideas">
+      <li><b>29</b><div><h4>Microfone como botão principal</h4><p>Maior, na cor de destaque e na mesma linha do campo. Quando você digita, ele vira “Enviar”.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>30</b><div><h4>Segurar espaço para falar</h4><p>Segura, fala e solta. No celular, segurar o próprio botão. Um toque simples continua funcionando.</p></div><span class="size">Médio</span></li>
+      <li><b>31</b><div><h4>Onda de som enquanto grava</h4><p>Mostrar o volume e o tempo de gravação. Confirma que o microfone está ouvindo antes de você falar a frase inteira.</p></div><span class="size">Médio</span></li>
+      <li><b>32</b><div><h4>“Me dá uma dica”</h4><p>Duas ou três respostas possíveis, no nível certo, que só aparecem quando você pede. A explicação de cada fala já gera exemplos de resposta; falta entregá-los separados.</p></div><span class="size">Médio</span></li>
+      <li><b>33</b><div><h4>Interromper a Arisa</h4><p>Um botão de parar durante a fala dela. Hoje o campo e o microfone ficam travados até o áudio acabar.</p></div><span class="size">Médio</span></li>
+    </ol>
+
+    <h3>Ideias para a correção</h3>
+    <ol class="ideas">
+      <li><b>34</b><div><h4>Botão pequeno com símbolo</h4><p>“1 ajuste” no lugar do texto laranja sublinhado. Você já tinha pedido esse botão; no código que usei como base ele ainda não aparece.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>35</b><div><h4>Mostrar o que mudou na própria frase</h4><p>Riscar o trecho errado e destacar o certo, com uma linha de motivo. O servidor já recebe a frase corrigida, mas hoje não manda para a tela.</p></div><span class="size">Médio</span></li>
+      <li><b>36</b><div><h4>Escolher quando corrigir</h4><p>Durante a conversa ou só no final. Quem quer ganhar fluência não para a cada frase.</p></div><span class="size">Médio</span></li>
+    </ol>
+
+    <h3>Ideias para a Arisa e o cenário</h3>
+    <ol class="ideas">
+      <li><b>37</b><div><h4>Ela reage ao que acontece</h4><p>Olhar atento enquanto você fala, pensativo enquanto prepara a resposta e sorriso quando você acerta. Combina com o teste de expressões, que está sendo feito em outra tarefa.</p></div><span class="size">Médio</span></li>
+      <li><b>38</b><div><h4>Fundo de acordo com a situação</h4><p>Campus no primeiro encontro, salão no corte de cabelo, loja na entrevista. Uma imagem desfocada por cenário já tira a Arisa do vazio.</p></div><span class="size">Médio</span></li>
+      <li><b>39</b><div><h4>Missão que vai sendo marcada</h4><p>Dois ou três objetivos sobre a cena, riscados conforme você cumpre. Dá sensação de avanço e indica quando a conversa pode acabar.</p></div><span class="size">Grande</span></li>
+      <li><b>40</b><div><h4>Guardar a conversa</h4><p>Salvar no navegador para não perder ao recarregar e para reabrir depois. É a base do histórico, da sequência de dias e da revisão de erros.</p></div><span class="size">Médio</span></li>
+      <li><b>41</b><div><h4>Um botão só para encerrar</h4><p>“Encerrar” leva ao resumo, e de lá você exporta ou sai. Acaba com a dúvida entre “End” e “Exit”.</p></div><span class="size small">Pequeno</span></li>
+    </ol>
+  </section>
+
+  <section id="fim">
+    <h2>Fim da conversa</h2>
+    <p class="text">Você não citou esta tela, mas ela fecha o caminho. Hoje só oferece o arquivo do Anki, sem dizer como você foi.</p>
+    <h3>Como está hoje</h3>
+    <div class="today">
+      <figure><img src="telas/fim.webp" width="720" height="510" alt="Janela End conversation com o nome do arquivo e o botão Export as Anki deck" loading="lazy"></figure>
+      <ul>
+        <li>Conta as mensagens da Arisa, não as suas.</li>
+        <li>Mostra o nome técnico do arquivo em destaque.</li>
+        <li>Não deixa escolher quais cartões exportar.</li>
+      </ul>
+    </div>
+    <h3>Como poderia ficar</h3>
+    <div class="mock">
+      <div class="end">
+        <div><p class="title">Você se apresentou em japonês!</p><p class="sub">Seis respostas, quatro delas sem nenhum ajuste.</p><button class="primary">Salvar 5 cartões no Anki</button><button style="margin-top:6px;color:var(--soft)">Praticar de novo</button></div>
+        <dl>
+          <div><dt lang="ja">趣味はゲームです。</dt><dd>Sua melhor frase. Natural e no nível certo.</dd></div>
+          <div><dt lang="ja">ルカです。</dt><dd>Para rever: o nome vem sem partícula antes de です.</dd></div>
+          <div><dt lang="ja">趣味</dt><dd>Palavra nova: hobby, passatempo.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Os números e as frases são de exemplo.</p>
+    <h3>Ideias</h3>
+    <ol class="ideas">
+      <li><b>42</b><div><h4>Resumo do que você conseguiu</h4><p>Quantas respostas deu, uma frase boa e o ponto a rever. Os acertos e os ajustes já ficam guardados durante a conversa; escolher a melhor frase pede mais uma análise.</p></div><span class="size">Médio</span></li>
+      <li><b>43</b><div><h4>Escolher os cartões</h4><p>Lista com caixas de seleção e prévia da frente e do verso, começando pelas correções.</p></div><span class="size">Médio</span></li>
+      <li><b>44</b><div><h4>Praticar de novo com um passo a mais</h4><p>Repetir o cenário um pouco mais difícil ou sem tradução, sem voltar ao menu.</p></div><span class="size small">Pequeno</span></li>
+      <li><b>45</b><div><h4>Conversas anteriores</h4><p>Uma lista para reler, ouvir e exportar depois. Depende da ideia 40.</p></div><span class="size">Médio</span></li>
+    </ol>
+  </section>
+
+  <section id="geral">
+    <h2>Em todas as telas</h2>
+    <div class="today phone">
+      <figure><img src="telas/celular.webp" width="500" height="844" alt="Conversa em janela de 500 pixels: a coluna do chat ocupa quase tudo e sobra uma faixa estreita para o avatar" loading="lazy"><figcaption>Janela com 500 px de largura. Num celular de 390 px, sobrariam uns 2 px para a Arisa.</figcaption></figure>
+      <ol class="ideas">
+        <li><b>46</b><div><h4>Versão de celular</h4><p>Arisa em cima, conversa embaixo e microfone ao alcance do polegar. Hoje a coluna tem largura fixa e empurra o avatar para fora.</p></div><span class="size">Médio</span></li>
+        <li><b>47</b><div><h4>Interface em português</h4><p>Os botões estão em inglês e as explicações em português. Padronizar, e talvez oferecer a interface na língua estudada nos níveis altos.</p></div><span class="size small">Pequeno</span></li>
+        <li><b>48</b><div><h4>Uma identidade só</h4><p>Definir cores, letra, cantos e símbolos num lugar e usar em tudo. Sugiro o lilás da prévia Estúdio, com verde para acerto e âmbar para ajuste.</p></div><span class="size">Médio</span></li>
+        <li><b>49</b><div><h4>Textos mais legíveis</h4><p>O cinza dos textos pequenos tem contraste entre 3,7 e 4,1 para 1. O recomendado é 4,5. Basta clarear um tom.</p></div><span class="size small">Pequeno</span></li>
+        <li><b>50</b><div><h4>Usar pelo teclado e leitor de tela</h4><p>Fechar janelas com Esc, foco visível em todos os botões e aviso falado quando chega uma resposta.</p></div><span class="size">Médio</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="defeitos">
+    <h2>Defeitos achados no caminho</h2>
+    <p class="text">Estes não são questão de gosto. Nada foi corrigido ainda.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>O que acontece</th><th>Por quê</th><th>Como sei</th></tr></thead>
+      <tbody>
+        <tr><th>Sem 3D no navegador, o app inteiro não abre</th><td>A falha do avatar não é tratada e derruba a página, mesmo que a conversa não precise dele.</td><td>Aconteceu no teste</td></tr>
+        <tr><th>A conversa pode travar em “speaking…”</th><td>O app espera o som do navegador sem limite de tempo. Se o som não começa, não volta mais.</td><td>Aconteceu no teste; a causa vem do código</td></tr>
+        <tr><th>Replay gasta crédito de novo</th><td>Ele pede um áudio novo à ElevenLabs, embora o primeiro já esteja guardado.</td><td>Leitura do código</td></tr>
+        <tr><th>Explain cedo demais pede duas vezes</th><td>A explicação pronta só é entregue depois que o áudio termina. Clicar antes faz outro pedido.</td><td>Leitura do código</td></tr>
+        <tr><th>Enter pode enviar a frase japonesa pela metade</th><td>No teclado japonês, Enter também confirma o kanji. O campo não diferencia os dois casos.</td><td>Leitura do código, falta reproduzir</td></tr>
+        <tr><th>Exemplos de resposta sempre no N5</th><td>O texto que pede a explicação em japonês tem o N5 fixo, qualquer que seja o nível.</td><td>Leitura do código</td></tr>
+        <tr><th>Gravação vazia não avisa nada</th><td>Se nada foi entendido, a tela volta ao normal em silêncio.</td><td>Leitura do código</td></tr>
+        <tr><th>Sobra um espaço depois do kanji</th><td>O espaço que separa a leitura continua no texto, como em “来 ました”.</td><td>Aparece na foto</td></tr>
+        <tr><th>Letra e título ainda são os de fábrica</th><td>A fonte Geist é carregada, mas a tela usa Arial. A aba do navegador diz “Create Next App”.</td><td>Aparece na foto e no código</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="ordem">
+    <h2>Ordem sugerida</h2>
+    <ol class="steps">
+      <li><b>Arrumar a base.</b> Os defeitos acima, mais português, contraste e identidade (47, 48, 49). Tudo que vem depois aproveita.</li>
+      <li><b>Conversa mais fácil de usar.</b> Letra maior, botões com símbolo, microfone principal, correção à vista e um botão só para encerrar (22, 24, 29, 34, 35, 41).</li>
+      <li><b>Apoio a quem trava.</b> Tradução, dica, ouvir devagar e interromper (23, 25, 32, 33).</li>
+      <li><b>Entrada nova.</b> Arisa visível, continuar de onde parou, níveis explicados, modo e cenário juntos com missão (1, 3, 4, 7, 8, 9, 13, 18, 19).</li>
+      <li><b>Conversa livre e celular.</b> O primeiro modo além do Roleplay e a versão de celular (14, 46).</li>
+      <li><b>Motivo para voltar.</b> Guardar conversas, resumo final, missão marcada e revisão de erros (40, 42, 39, 17).</li>
+    </ol>
+    <h3>O que falta você decidir</h3>
+    <ol class="steps">
+      <li>Qual modo novo vem primeiro? Eu faria a conversa livre, por ser a mais simples de criar.</li>
+      <li>A tradução começa aparecendo ou escondida? Eu mostraria no N5 e no A1 e esconderia do N3 e do B1 em diante.</li>
+      <li>O arranjo da conversa fica no estilo Estúdio? As maquetes daqui partem dele.</li>
+    </ol>
+  </section>
+</article>
+</body>
+</html>
